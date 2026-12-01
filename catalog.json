@@ -130,7 +130,7 @@
     },
     {
       "name": "bugbug-use-bugbug",
-      "description": "Explains how to call the BugBug API through the `bugbug_use_bugbug` MCP tool, which runs a short JavaScript function body against the global `bugbug` object. Use before the first `bugbug_use_bugbug` call, whenever a task needs several BugBug reads or writes in a row, only a few fields of large payloads, a project-wide scan, or no typed `bugbug_*` tool covers the operation.",
+      "description": "Explains how to call the BugBug API through the `bugbug_run_code_in_sandbox` MCP tool, which runs a short JavaScript function body against the global `bugbug` object. Use before the first `bugbug_run_code_in_sandbox` call, whenever a task needs several BugBug reads or writes in a row, only a few fields of large payloads, a project-wide scan, or no typed `bugbug_*` tool covers the operation.",
       "resources": [
         "references/authoring.md",
         "references/project.md",

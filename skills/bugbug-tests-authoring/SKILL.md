@@ -47,6 +47,8 @@ stop and ask for it before creating or mutating tests.
   `bugbug_update_step_position`, or YAML import with `conflictMode=overwrite`).
   Never delete a test and create it again: that drops its folder, history and
   run results. Updates keep steps in their original `if` block and order.
+- Never create, enable, or run a schedule unless the user agreed to it in this
+  conversation. Schedules keep running against the target application.
 - Place a created or imported test in a folder with `folderId` (`bugbug_create_tests`,
   `bugbug_import_test`, `bugbug import --folder-id`); it must be an existing test
   folder of the project. Omit it to use the project root.
@@ -63,6 +65,8 @@ stop and ask for it before creating or mutating tests.
    only repairs allowed by `Safety`.
 5. Re-run until the intended flow passes, repair scope is exhausted, or evidence
    proves an external blocker.
+6. When the requested test first passes, including after repairs, optionally offer
+   a schedule once by following step 15 of `The Process`.
 
 ### The Process
 
@@ -193,6 +197,22 @@ judgment behind it; *Process Flow* below owns the branching.
     during a repair turns a debugging pass into unreviewed design work, so
     report a genuine external blocker rather than engineering around it.
 
+15. **Optionally offer a schedule once, when the requested test first passes.**
+    A pass reached after repairs counts as that first pass. Schedules run suites,
+    so a test outside a suite cannot be scheduled.
+    - Offer at most once per conversation. Skip this step when you already asked,
+      whatever the answer, or when the suite already has a suitable schedule.
+      Check with `bugbug.schedules.getAll()` in `bugbug_run_code_in_sandbox`.
+    - Do not offer again after later runs or repairs of the same tests.
+    - Ask whether the user wants one, naming the suite and proposing a timing.
+      Never create it without a clear yes.
+    - If the test is in no suite, ask which suite to use before scheduling.
+    - Type is required: `everyMinute`, `everyFiveMinutes`, `everyFifteenMinutes`,
+      `hourly`, `daily`, `weekly`, or `monthly`. `daily` also needs `hour`, `weekly`
+      needs `hour` and `dayOfWeek`, `monthly` needs `hour` and `dayOfMonth`. On a plan
+      error, tell the user and do not retry.
+    - MCP tool: `bugbug_create_schedule`
+
 ### Process Flow
 
 The graph owns control flow — branching, stop conditions, and where the run
@@ -226,7 +246,10 @@ flowchart TD
     TAGS --> Q["Review before running"]
     Q --> R["Run created test<br>(watch, then read run details)"]
     R --> S{"Passed?"}
-    S -->|yes| T(["Report created assets & result"])
+    S -->|yes| SCH{"User agrees to a schedule?<br>(ask once, optional)"}
+    SCH -->|yes| SCH2["Create schedule for the suite"]
+    SCH -->|no| T(["Report created assets & result"])
+    SCH2 --> T
     S -->|no| U{"Repair allowed by Safety<br>and scope remaining?"}
     U -->|yes| V["Load bugbug-test-run-debugging<br>and repair"]
     V --> R
@@ -261,6 +284,7 @@ For explicit YAML import/export, generation, validation, repair, or local
   dependencies, or manual follow-up.
 - Tag changes and targets, if any.
 - Latest run result and repairs performed within the authorized scope.
+- Schedule created for the suite, if the user asked for one.
 - Readiness to run, or the external blocker preventing verification.
 
 ## Resources

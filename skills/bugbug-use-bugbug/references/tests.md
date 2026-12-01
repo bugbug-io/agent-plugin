@@ -333,13 +333,13 @@ Description: Partially update a test; only the given fields change.
 Definition:
 
 ```ts
-bugbug.tests.update(testId: string, patch: { name?: string; notes?: string; folderId?: string | null; screenSizeType?: "desktop" | "mobile" | "custom" }): Promise<Test>
+bugbug.tests.update(testId: string, patch: { name?: string; notes?: string; folderId?: string | null; screenSizeType?: "desktop" | "mobile" | "custom"; browserSettings?: { geolocationPermission?: "disabled" | "always_accept" | "always_decline" | null; geolocationLatitude?: number | null; geolocationLongitude?: number | null; geolocationAccuracy?: number | null } | null }): Promise<Test>
 ```
 
 Input:
 
 ```ts
-type Input = [testId: string, patch: { name?: string; notes?: string; folderId?: string | null; screenSizeType?: "desktop" | "mobile" | "custom" }];
+type Input = [testId: string, patch: { name?: string; notes?: string; folderId?: string | null; screenSizeType?: "desktop" | "mobile" | "custom"; browserSettings?: { geolocationPermission?: "disabled" | "always_accept" | "always_decline" | null; geolocationLatitude?: number | null; geolocationLongitude?: number | null; geolocationAccuracy?: number | null } | null }];
 ```
 
 Output:
@@ -523,6 +523,15 @@ type Test = {
   groups: string;
   notes: string | null;
   screenSizeType: "desktop" | "mobile" | "custom";
+  browserSettings: {
+    geolocationPermission?: "" | "disabled" | "always_accept" | "always_decline" | null;
+    geolocationLatitude?: number | null;
+    geolocationLongitude?: number | null;
+    geolocationAccuracy?: number | null;
+    mediaDevicesPermissions: "disabled" | "always_accept" | "always_decline" | "custom_source" | null;
+    mediaSourceVideoId: string | null;
+    mediaSourceAudioId: string | null;
+  } | null;
   webappUrl: string;
   latestRun?: {
     id: string;

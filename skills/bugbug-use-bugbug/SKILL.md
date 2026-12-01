@@ -1,6 +1,6 @@
 ---
 name: bugbug-use-bugbug
-description: Explains how to call the BugBug API through the `bugbug_use_bugbug` MCP tool, which runs a short JavaScript function body against the global `bugbug` object. Use before the first `bugbug_use_bugbug` call, whenever a task needs several BugBug reads or writes in a row, only a few fields of large payloads, a project-wide scan, or no typed `bugbug_*` tool covers the operation.
+description: Explains how to call the BugBug API through the `bugbug_run_code_in_sandbox` MCP tool, which runs a short JavaScript function body against the global `bugbug` object. Use before the first `bugbug_run_code_in_sandbox` call, whenever a task needs several BugBug reads or writes in a row, only a few fields of large payloads, a project-wide scan, or no typed `bugbug_*` tool covers the operation.
 ---
 
 # Use BugBug
@@ -14,7 +14,7 @@ description: Explains how to call the BugBug API through the `bugbug_use_bugbug`
    argument names, and return types are not discoverable at runtime; do not
    guess them.
 3. Prefer a typed `bugbug_*` tool when one call does the job. Use
-   `bugbug_use_bugbug` when the work needs several calls or only part of a large
+   `bugbug_run_code_in_sandbox` when the work needs several calls or only part of a large
    payload.
 
 ## Inputs
@@ -96,7 +96,7 @@ Resolve bundled resource paths relative to this skill directory.
 - Read `references/runtime.md` before the first script of a task: sandbox rules,
   limits, pagination, projectId, errors, and excluded operations.
 - Read `references/tests.md` for `bugbug.tests.*`.
-- Read `references/suites.md` for `bugbug.suites.*`.
+- Read `references/suites.md` for `bugbug.suites.*` and `bugbug.schedules.*`.
 - Read `references/runs-and-debugging.md` for `bugbug.runs.*`,
   `bugbug.debug.*`, and `bugbug.stepRuns.*`.
 - Read `references/authoring.md` for `bugbug.groups.*`,

@@ -1,13 +1,14 @@
-# bugbug.suites API
+# bugbug.suites and bugbug.schedules API
 
 ## Contents
 
 - bugbug.suites
+- bugbug.schedules
 - Types
 
 <!-- Generated from the code-mode bindings. Do not edit by hand: run `UPDATE_CODE_MODE_REFERENCE=1 npm run test:mcp -- reference` from public-tools/. -->
 
-Suites, their runs, and starting suite runs.
+Suites, their runs, starting suite runs, and reading schedules.
 Arguments are validated; unknown or misspelled option keys are rejected. Every function lists its permission (`read` or `write`), description, definition, input, and output. Optional parameters are marked `?`. Named types are defined in full in the `Types` section at the end of this file.
 
 ## bugbug.suites
@@ -372,6 +373,104 @@ Output:
 type Output = SuiteRunState;
 ```
 
+## bugbug.schedules
+
+### bugbug.schedules.list
+
+Permission: read
+
+Description: List schedules (one page).
+
+Definition:
+
+```ts
+bugbug.schedules.list(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: Schedule[] }>
+```
+
+Input:
+
+```ts
+type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; cursor?: string; pageSize?: number }];
+```
+
+Output:
+
+```ts
+type Output = { count: number; nextToken: string | null; results: Schedule[] };
+```
+
+### bugbug.schedules.getAll
+
+Permission: read
+
+Description: List all schedules, following pagination.
+
+Definition:
+
+```ts
+bugbug.schedules.getAll(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; pageSize?: number }): Promise<Schedule[]>
+```
+
+Input:
+
+```ts
+type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; pageSize?: number }];
+```
+
+Output:
+
+```ts
+type Output = Schedule[];
+```
+
+### bugbug.schedules.get
+
+Permission: read
+
+Description: Get a schedule with its timing, suites and last run.
+
+Definition:
+
+```ts
+bugbug.schedules.get(scheduleId: string): Promise<Schedule>
+```
+
+Input:
+
+```ts
+type Input = [scheduleId: string];
+```
+
+Output:
+
+```ts
+type Output = Schedule;
+```
+
+### bugbug.schedules.listRuns
+
+Permission: read
+
+Description: List the run history of a schedule (one page), newest first.
+
+Definition:
+
+```ts
+bugbug.schedules.listRuns(scheduleId: string, options?: { status?: "queued" | "running" | "passed" | "failed" | "stopped"; ordering?: "started" | "-started" | "created" | "-created"; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: ScheduleRun[] }>
+```
+
+Input:
+
+```ts
+type Input = [scheduleId: string, options?: { status?: "queued" | "running" | "passed" | "failed" | "stopped"; ordering?: "started" | "-started" | "created" | "-created"; cursor?: string; pageSize?: number }];
+```
+
+Output:
+
+```ts
+type Output = { count: number; nextToken: string | null; results: ScheduleRun[] };
+```
+
 ## Types
 
 Exact definitions of the named types used by the functions above.
@@ -386,6 +485,35 @@ type DebugArtifact = {
   expirationTime: string | null;
 };
 type RunStatus = "recording" | "error" | "passed" | "failed" | "running" | "auto_retrying" | "stopped" | "queued" | "paused" | "skipped" | "initialized";
+type Schedule = {
+  created: string;
+  dayOfMonth: string;
+  dayOfWeek: string;
+  description: string | null;
+  enabled: boolean;
+  hour: string;
+  id: string;
+  lastRun: {
+    id: string;
+    status: string;
+  } | null;
+  minute: string;
+  name: string;
+  runProfileId: string | null;
+  suites: string[];
+  type: "everyMinute" | "everyFiveMinutes" | "everyFifteenMinutes" | "hourly" | "daily" | "weekly" | "monthly" | null;
+};
+type ScheduleRun = {
+  created: string;
+  ended: string | null;
+  failReason: "tests_not_passing" | "running_timeout" | "queue_size_exceeded" | "internal_error" | null;
+  id: string;
+  runProfileId: string | null;
+  scheduleId: string | null;
+  started: string | null;
+  status: "passed" | "failed" | "running" | "stopped" | "queued";
+  suiteRunIds: string[];
+};
 type Suite = {
   id: string;
   name: string | null;

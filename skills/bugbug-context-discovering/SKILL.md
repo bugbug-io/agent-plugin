@@ -52,7 +52,7 @@ it, and do not ask the user to create or link a `bugbug.yaml`.
 ### MCP Tool Choice
 
 Use the typed `bugbug_*` MCP tools named in BugBug skills by default. Switch to
-code mode (`bugbug_use_bugbug`) only when it clearly saves round-trips or
+code mode (`bugbug_run_code_in_sandbox`) only when it clearly saves round-trips or
 context. Read the `bugbug-use-bugbug` skill before the first call; it documents
 every function:
 
