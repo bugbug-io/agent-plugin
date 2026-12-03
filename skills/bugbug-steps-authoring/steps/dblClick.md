@@ -15,4 +15,6 @@ Common payload fields are documented in [Common step fields](_common-fields.md).
 
 ## Optional Fields
 
-No step-specific optional fields.
+| Field | Type | Description |
+| --- | --- | --- |
+| `modifierKeys` | `array<"ctrl" \| "shift" \| "alt" \| "meta">` | Keyboard modifier keys held during the action. Use an empty array to clear modifiers. |
