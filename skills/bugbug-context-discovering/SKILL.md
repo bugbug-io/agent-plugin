@@ -53,7 +53,7 @@ it, and do not ask the user to create or link a `bugbug.yaml`.
 
 Use the typed `bugbug_*` MCP tools named in BugBug skills by default. Switch to
 code mode (`bugbug_run_code_in_sandbox`) only when it clearly saves round-trips or
-context. Read the `bugbug-use-bugbug` skill before the first call; it documents
+context. Read the `bugbug-use-bugbug-scripting` skill before the first call; it documents
 every function:
 
 - one answer needs many reads in a row, such as paging run history or fetching

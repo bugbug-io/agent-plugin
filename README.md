@@ -54,7 +54,7 @@ Skills are available on all BugBug plans. MCP access requires Pro or higher.
 | `bugbug-tests-authoring`     | Create and maintain tests from an approved plan.                         |
 | `bugbug-tests-planning`      | Plan end-to-end and UI test coverage.                                    |
 | `bugbug-tests-refactoring`   | Analyze and refactor tests, groups, components, and suites.              |
-| `bugbug-use-bugbug`          | Run JavaScript against the BugBug SDK with `bugbug_run_code_in_sandbox`.          |
+| `bugbug-use-bugbug-scripting`          | Run JavaScript against the BugBug SDK with `bugbug_run_code_in_sandbox`.          |
 | `bugbug-yaml-authoring`      | Create, validate, repair, and explain BugBug YAML.                       |
 
 ## When to use it

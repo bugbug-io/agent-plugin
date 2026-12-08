@@ -1,9 +1,9 @@
 ---
-name: bugbug-use-bugbug
+name: bugbug-use-bugbug-scripting
 description: Explains how to call the BugBug API through the `bugbug_run_code_in_sandbox` MCP tool, which runs a short JavaScript function body against the global `bugbug` object. Use before the first `bugbug_run_code_in_sandbox` call, whenever a task needs several BugBug reads or writes in a row, only a few fields of large payloads, a project-wide scan, or no typed `bugbug_*` tool covers the operation.
 ---
 
-# Use BugBug
+# Use BugBug Scripting
 
 ## Preflight
 
@@ -15,12 +15,16 @@ description: Explains how to call the BugBug API through the `bugbug_run_code_in
    guess them.
 3. Prefer a typed `bugbug_*` tool when one call does the job. Use
    `bugbug_run_code_in_sandbox` when the work needs several calls or only part of a large
-   payload.
+   payload: batch related calls, then filter and aggregate in code so only a
+   compact summary reaches the conversation, instead of one tool call and one
+   raw payload per step.
 
 ## Inputs
 
-- `code` (required): the body of an async function. Use `await` and `return` a
-  JSON-serializable value.
+- `code` (required): the body of an async function. It runs in an isolated
+  sandbox with no network, filesystem, timers, or credentials. Use `await` and
+  `return` a JSON-serializable value; only that value and `console.log` output
+  come back.
 - `projectId` (optional): project UUID applied to every `bugbug.*` call in the
   script.
 - Identifiers from the user or from earlier calls: test, suite, run, step, group,
@@ -48,6 +52,20 @@ description: Explains how to call the BugBug API through the `bugbug_run_code_in
   step needs.
 
 ## Workflow
+
+### The `bugbug` API
+
+The global `bugbug` object exposes these namespaces: `bugbug.tests`,
+`bugbug.schedules`, `bugbug.suites`, `bugbug.groups`, `bugbug.components`,
+`bugbug.steps`, `bugbug.stepRuns`, `bugbug.profiles`, `bugbug.variables`,
+`bugbug.project`, `bugbug.projects`, `bugbug.visualRegression`, `bugbug.debug`,
+`bugbug.files`, `bugbug.docs`, `bugbug.runs`, and `bugbug.projectArtifacts`.
+
+Limits per script: 1000 read-only calls, 50 mutating calls, and about 100 KB of
+returned JSON. The API allows about 100 requests per minute; parallel reads
+queue for up to 30 s. Over a limit, the error states what to do next.
+
+### Steps
 
 1. Pick the namespaces you need and read their reference (see `Resources`).
 2. Read `references/runtime.md` once per task for limits, pagination, value

@@ -4,6 +4,7 @@
 | --- | --- | --- | --- |
 | Open a known URL in the current tab | `goto` | No | Use for deterministic navigation to an absolute URL. |
 | Open a URL in a new tab | `newTab` | No | Use when the flow must preserve the current tab. |
+| Open a linked file for content assertions | `openFileInViewer` | Yes | Target the file link. Opens the file in a new viewer tab; add assertion steps there. Requires the file viewer feature and Core or higher. |
 | Move through browser history | `goBack`, `goForward` | No | Use only when browser history behavior is part of the flow. |
 | Reload the current page | `reloadPage` | No | Use instead of `goto` when testing refresh behavior. |
 | Close the active tab | `closeTab` | No | Use after flows that intentionally create extra tabs. |

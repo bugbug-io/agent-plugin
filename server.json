@@ -7,7 +7,7 @@
     "url": "https://github.com/bugbug-io/agent-plugin",
     "source": "github"
   },
-  "version": "14.28.0",
+  "version": "14.29.0",
   "remotes": [
     {
       "type": "streamable-http",

@@ -49,6 +49,12 @@ Common optional companions:
 | `clipboardValue` | page | Browser clipboard value. |
 | `disabled` | element | Element is disabled. |
 | `notDisabled` | element | Element is enabled. |
+| `hasStyle` | element | Computed CSS property; requires `assertion_attribute_name` (property). |
+| `hasClass` / `hasNotClass` | element | Element has / lacks a class; requires `assertion_attribute_name` (class), `equal` with `true`. |
+| `mediaLoaded` | element | Image, video or audio finished loading; `equal` with `true`. |
+| `seoTag` | page | `title`, `description`, `robots`, `canonical`, `h1`, `lang`, `og:*`, `twitter:*`; requires `assertion_attribute_name`. `any` = tag exists. |
+| `urlQueryParam` | page | Query parameter of the current URL; requires `assertion_attribute_name`. `any` = parameter exists. |
+| `requestResponse` | page | HTTP status of the latest request matching the URL pattern in `assertion_attribute_name` (`*` wildcard); operators `equal`, `notEqual`, `greaterThan`, `lessThan`. |
 
 ## Assertion Types
 
@@ -64,7 +70,7 @@ Sensible combinations:
 
 ## Case Sensitivity
 
-Set `assertion_case_insensitive` in `action_details` for `assert` and `ifCondition`: `true` ignores case, `false` respects it. Supported only for text comparisons: text/value, page URL/title/text, clipboard/variable, attribute values, and filenames.
+Set `assertion_case_insensitive` in `action_details` for `assert` and `ifCondition`: `true` ignores case, `false` respects it. Supported only for text comparisons: text/value, page URL/title/text, clipboard/variable, attribute values, CSS style values, meta tag values, URL query parameters, and filenames.
 
 Omission or `null` restores legacy behavior: ordinary `contain`/`notContain` ignores case; equality, regex, and whole-page text respect it. Include only overrides of these defaults; export omits redundant flags.
 

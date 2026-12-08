@@ -1680,6 +1680,7 @@
         "language": {
           "anyOf": [
             {
+              "pattern": "^[a-z]{2}(?:-[a-zA-Z]{2})?$",
               "type": "string"
             },
             {
@@ -2661,7 +2662,14 @@
         "variableValue",
         "clipboardValue",
         "disabled",
-        "notDisabled"
+        "notDisabled",
+        "hasStyle",
+        "hasClass",
+        "hasNotClass",
+        "seoTag",
+        "urlQueryParam",
+        "mediaLoaded",
+        "requestResponse"
       ],
       "title": "StepAssertionProperty",
       "type": "string"

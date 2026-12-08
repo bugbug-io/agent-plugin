@@ -263,5 +263,11 @@ type StepRunDetails = {
     runMode?: "" | "server" | "local" | "recording" | null;
     profileName: string;
   };
+  fileViewerDetails: {
+    fileName: string;
+    sizeBytes: number;
+    pageCount: number;
+    warnings: string[];
+  } | null;
 };
 ```

@@ -26,6 +26,13 @@ Use this routing when creating an `assert` step or an `ifCondition`.
 | Checkbox/radio is not checked | `notChecked` | Yes | Use for unselected state. |
 | Element is disabled | `disabled` | Yes | Use for disabled form controls or buttons. |
 | Element is enabled | `notDisabled` | Yes | Use for controls expected to be actionable. |
+| Element CSS style | `hasStyle` | Yes | Set `assertionAttributeName` to the CSS property; compare the computed value, for example `rgb(0, 0, 0)`. |
+| Element has a class | `hasClass` | Yes | Set `assertionAttributeName` to one class name. |
+| Element lacks a class | `hasNotClass` | Yes | Set `assertionAttributeName` to one class name. |
+| Image, video or audio loaded | `mediaLoaded` | Yes | Target the `img`, `picture`, `video` or `audio` element. |
+| Meta tag value | `seoTag` | No | Set `assertionAttributeName`, for example `description` or `og:title`. |
+| URL query parameter | `urlQueryParam` | No | Set `assertionAttributeName` to the parameter name. |
+| Request response status | `requestResponse` | No | Set `assertionAttributeName` to a URL pattern; compare the HTTP status. |
 | Page title | `pageTitle` | No | Use for document title checks. |
 | Page URL | `pageUrlIs` | No | Use for current URL checks. |
 | Page contains text | `pageShowsText` | No | Prefer element text checks when the location matters. |
@@ -38,8 +45,9 @@ Use this routing when creating an `assert` step or an `ifCondition`.
 ## Assertion expected values
 
 Boolean properties (`exist`, `notExist`, `visible`, `notVisible`, `checked`,
-`notChecked`, `disabled`, `notDisabled`, `hasNotAttribute`) require
-`assertionExpectedValue` set to `"true"` or `"false"`.
+`notChecked`, `disabled`, `notDisabled`, `hasNotAttribute`, `hasClass`,
+`hasNotClass`, `mediaLoaded`) require `assertionExpectedValue` set to `"true"`
+or `"false"`.
 
 ## Assertion operators
 
