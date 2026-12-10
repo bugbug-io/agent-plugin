@@ -39,8 +39,8 @@ description: Creates read-only BugBug project health reports for PM and QA audie
    (`do { page = await bugbug.tests.listRuns({ cursor, pageSize: 100 }); cursor =
    page.nextToken ?? undefined } while (cursor)`), or use `bugbug.tests.getAll()` /
    `bugbug.suites.getAll()` to read every test or suite in one call. A script may
-   make up to 1000 read calls and 50 mutating calls; the API allows roughly 100
-   requests per minute, so split very large scans into scripts that return the
+   make up to 1000 read calls and 50 mutating calls; the API allows 5
+   requests per second, so split very large scans into scripts that return the
    processed cursor. For suite run details use `bugbug.suites.getRunSummary` (or
    `bugbug_get_suite_run`, compact by default) rather than the multi-megabyte full
    run, and drill down with `bugbug_get_failed_step_run_details`.

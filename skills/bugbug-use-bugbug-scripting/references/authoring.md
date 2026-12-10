@@ -91,24 +91,48 @@ type Output = Group;
 
 Permission: write
 
-Description: Create a group (or component) at the end of a test.
+Description: Create a group (or component) at the end of a test. For several groups use bugbug.groups.createMany.
 
 Definition:
 
 ```ts
-bugbug.groups.create(group: { testId: string; name: string; isComponent?: boolean; isActive?: boolean; folderId?: string }): Promise<Group>
+bugbug.groups.create(group: { testId: string; name: string; isComponent?: boolean; folderId?: string }): Promise<Group>
 ```
 
 Input:
 
 ```ts
-type Input = [group: { testId: string; name: string; isComponent?: boolean; isActive?: boolean; folderId?: string }];
+type Input = [group: { testId: string; name: string; isComponent?: boolean; folderId?: string }];
 ```
 
 Output:
 
 ```ts
 type Output = Group;
+```
+
+### bugbug.groups.createMany
+
+Permission: write
+
+Description: Create up to 100 groups (or components) at the end of a test, in the given order, in one request. If any item is rejected nothing is saved.
+
+Definition:
+
+```ts
+bugbug.groups.createMany(testId: string, groups: { name: string; isComponent?: boolean; folderId?: string }[]): Promise<Group[]>
+```
+
+Input:
+
+```ts
+type Input = [testId: string, groups: { name: string; isComponent?: boolean; folderId?: string }[]];
+```
+
+Output:
+
+```ts
+type Output = Group[];
 ```
 
 ### bugbug.groups.update
@@ -239,7 +263,7 @@ type Output = StepDetails;
 
 Permission: write
 
-Description: Create one step. Read the bugbug-steps-authoring skill (steps/{stepType}.md) for the fields of each type; waitingConditions can only be set by bugbug.steps.update.
+Description: Create one step; for several steps use bugbug.steps.createMany. Read the bugbug-steps-authoring skill (steps/{stepType}.md) for the fields of each type; waitingConditions can only be set by bugbug.steps.update.
 
 Definition:
 
@@ -259,11 +283,35 @@ Output:
 type Output = StepDetails;
 ```
 
+### bugbug.steps.createMany
+
+Permission: write
+
+Description: Create up to 100 steps in the given order in one request. Same field contract as bugbug.steps.create. If any item is rejected nothing is saved.
+
+Definition:
+
+```ts
+bugbug.steps.createMany(steps: { type: StepType; groupId: string; atIndex: number; isActive: boolean; ...typeSpecificFields }[]): Promise<StepDetails[]>
+```
+
+Input:
+
+```ts
+type Input = [steps: { type: StepType; groupId: string; atIndex: number; isActive: boolean; ...typeSpecificFields }[]];
+```
+
+Output:
+
+```ts
+type Output = StepDetails[];
+```
+
 ### bugbug.steps.update
 
 Permission: write
 
-Description: Partially update a step; only `type` is required. Same field contract as bugbug.steps.create.
+Description: Partially update a step; only `type` is required. Same field contract as bugbug.steps.create. For several steps use bugbug.steps.updateMany.
 
 Definition:
 
@@ -281,6 +329,30 @@ Output:
 
 ```ts
 type Output = StepDetails;
+```
+
+### bugbug.steps.updateMany
+
+Permission: write
+
+Description: Partially update up to 100 steps in one request. Same patch contract as bugbug.steps.update. If any item is rejected nothing is saved.
+
+Definition:
+
+```ts
+bugbug.steps.updateMany(updates: { stepId: string; patch: { type: StepType; ...fieldsToChange } }[]): Promise<StepDetails[]>
+```
+
+Input:
+
+```ts
+type Input = [updates: { stepId: string; patch: { type: StepType; ...fieldsToChange } }[]];
+```
+
+Output:
+
+```ts
+type Output = StepDetails[];
 ```
 
 ## bugbug.variables

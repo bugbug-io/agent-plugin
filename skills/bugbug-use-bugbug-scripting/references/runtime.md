@@ -27,7 +27,7 @@
 - Per script: 1000 read-only calls and 50 mutating calls, counted separately.
 - Returned JSON is capped at about 100 KB. A larger result is truncated and the
   response says so; return less.
-- The API allows about 100 requests per minute. Parallel reads (`Promise.all`)
+- The API allows 5 requests per second. Parallel reads (`Promise.all`)
   queue for up to 30 seconds instead of failing. A scan that needs more requests
   than that must be split into several scripts that return processed ids or a
   cursor.

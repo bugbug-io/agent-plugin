@@ -1680,7 +1680,7 @@
         "language": {
           "anyOf": [
             {
-              "pattern": "^[a-z]{2}(?:-[a-zA-Z]{2})?$",
+              "pattern": "^[a-z]{2}(?:-(?:[a-zA-Z]{2}|[0-9]{3}))?$",
               "type": "string"
             },
             {

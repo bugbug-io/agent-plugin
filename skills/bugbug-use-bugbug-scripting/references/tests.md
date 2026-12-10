@@ -304,7 +304,7 @@ type Output = DebugArtifact;
 
 Permission: write
 
-Description: Create an empty test. Add groups with bugbug.groups.create and steps with bugbug.steps.create.
+Description: Create an empty test. For several tests use bugbug.tests.createMany. Add groups with bugbug.groups.createMany and steps with bugbug.steps.createMany.
 
 Definition:
 
@@ -322,6 +322,30 @@ Output:
 
 ```ts
 type Output = Test;
+```
+
+### bugbug.tests.createMany
+
+Permission: write
+
+Description: Create up to 100 empty tests in one request. If any item is rejected nothing is saved.
+
+Definition:
+
+```ts
+bugbug.tests.createMany(tests: { name: string; notes?: string; folderId?: string; screenSizeType?: "desktop" | "mobile" | "custom" }[]): Promise<Test[]>
+```
+
+Input:
+
+```ts
+type Input = [tests: { name: string; notes?: string; folderId?: string; screenSizeType?: "desktop" | "mobile" | "custom" }[]];
+```
+
+Output:
+
+```ts
+type Output = Test[];
 ```
 
 ### bugbug.tests.update

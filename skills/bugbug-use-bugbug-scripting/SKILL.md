@@ -62,7 +62,7 @@ The global `bugbug` object exposes these namespaces: `bugbug.tests`,
 `bugbug.files`, `bugbug.docs`, `bugbug.runs`, and `bugbug.projectArtifacts`.
 
 Limits per script: 1000 read-only calls, 50 mutating calls, and about 100 KB of
-returned JSON. The API allows about 100 requests per minute; parallel reads
+returned JSON. The API allows 5 requests per second; parallel reads
 queue for up to 30 s. Over a limit, the error states what to do next.
 
 ### Steps

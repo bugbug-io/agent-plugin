@@ -8,7 +8,7 @@
     {
       "name": "bugbug",
       "description": "BugBug test automation workflows for AI agents",
-      "version": "14.29.2",
+      "version": "14.30.0",
       "source": "./",
       "author": {
         "name": "BugBug.io"
