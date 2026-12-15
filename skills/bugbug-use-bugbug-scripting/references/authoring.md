@@ -263,7 +263,7 @@ type Output = StepDetails;
 
 Permission: write
 
-Description: Create one step; for several steps use bugbug.steps.createMany. Read the bugbug-steps-authoring skill (steps/{stepType}.md) for the fields of each type; waitingConditions can only be set by bugbug.steps.update.
+Description: Create one step; for several steps use bugbug.steps.createMany. The bugbug-steps-authoring skill (steps/{stepType}.md) documents the fields of each type; waitingConditions can only be set by bugbug.steps.update.
 
 Definition:
 
@@ -487,7 +487,7 @@ type Group = {
       isOverridden: boolean;
       timeout?: number | null;
     }[];
-    source: "api" | "agent";
+    source: "api" | "agent" | "mcp";
     // plus the fields of the specific step type (see the bugbug-steps-authoring skill)
   }[];
 };
@@ -510,7 +510,7 @@ type StepDetails = {
     isOverridden: boolean;
     timeout?: number | null;
   }[];
-  source: "api" | "agent";
+  source: "api" | "agent" | "mcp";
   // plus the fields of the specific step type (see the bugbug-steps-authoring skill)
 };
 type StepType = "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";

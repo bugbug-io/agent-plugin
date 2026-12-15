@@ -72,7 +72,7 @@ type Output = ProjectSettings;
 
 Permission: write
 
-Description: Update only supplied project settings for new sessions. browserLanguage requires a code such as en or de-DE; an empty or null userAgent restores the browser default. A supplied blockedScriptUrls list replaces existing rules; preserve entries when adding a block. Empty disables blocking. Read project.getSettings first and restore previous capture settings after diagnosis. Successful script metadata requires available network capture with full preset or custom other. DOM snapshots normally come from failed/error runs. Change only when requested by the user.
+Description: Update only supplied project settings for new sessions. browserLanguage requires a code such as en or de-DE; an empty or null userAgent restores the browser default. A supplied blockedScriptUrls list replaces existing rules; preserve entries when adding a block. Empty disables blocking. Restore previous capture settings (from project.getSettings) after diagnosis. Successful script metadata requires available network capture with full preset or custom other. DOM snapshots normally come from failed/error runs. Change only when requested by the user.
 
 Definition:
 

@@ -1,6 +1,6 @@
 interface:
   display_name: "Report BugBug feedback"
-  short_description: "Send support-ready feedback about BugBug problems and gaps."
+  short_description: "Report a BugBug fault after you agree."
   icon_small: "./assets/bugbug-icon.png"
   icon_large: "./assets/bugbug-icon.png"
 

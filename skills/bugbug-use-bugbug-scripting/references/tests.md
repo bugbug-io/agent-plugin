@@ -93,13 +93,13 @@ Description: List historical test runs, optionally filtered by test, status, or 
 Definition:
 
 ```ts
-bugbug.tests.listRuns(options?: { testId?: string; status?: RunStatus; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: TestRun[] }>
+bugbug.tests.listRuns(options?: { testId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: TestRun[] }>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { testId?: string; status?: RunStatus; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }];
+type Input = [options?: { testId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }];
 ```
 
 Output:
@@ -376,7 +376,7 @@ type Output = Test;
 
 Permission: write
 
-Description: Create a test from BugBug YAML (raw text) or a ZIP export (base64). Pass folderId to import into an existing test folder (default: project root). Read the bugbug-yaml-authoring skill for the YAML format.
+Description: Create a test from BugBug YAML (raw text) or a ZIP export (base64). Pass folderId to import into an existing test folder (default: project root). The bugbug-yaml-authoring skill documents the YAML format.
 
 Definition:
 

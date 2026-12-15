@@ -1,6 +1,6 @@
 ---
 name: bugbug-feedback-reporting
-description: Collects problems with BugBug itself during an agent session (errors, missing features, confusing tool behavior, documentation gaps, workarounds) and sends one support-ready report per problem with bugbug_send_feedback. Use when a BugBug tool fails unexpectedly, the goal cannot be met with BugBug, or a workaround was needed.
+description: Sends the BugBug team a short description of a fault in BugBug itself (error, missing feature, confusing tool behavior, documentation gap) with bugbug_send_feedback, after the user agrees. Use when the user asks to report a BugBug problem or send feedback, or to offer a report when a BugBug fault blocked their goal.
 ---
 
 # BugBug Feedback Reporting
@@ -11,28 +11,23 @@ description: Collects problems with BugBug itself during an agent session (error
    application under test or in the user's own test logic.
 2. Confirm `bugbug_send_feedback` is available. If it is missing, or it reports
    that telemetry is disabled, do not retry; tell the user feedback was not sent.
-3. Decide whether the problem is resolved, worked around, or blocking. Send the
-   report once that is clear, not at the first error.
 
 ## Inputs
 
-Gather from the session; do not ask the user unless a detail is missing and
-cannot be recovered from the session.
+Only what describes the fault:
 
-- What the user was trying to achieve, in product terms.
-- Every BugBug tool called, in order, and the outcome of each.
-- Exact error codes and messages returned by BugBug.
-- Identifiers involved: project, test, suite, run, or step IDs. IDs are not
-  secrets and let support find the case.
-- The workaround used, or why none worked.
+- A one-sentence description of the problem.
+- The error code and message returned by BugBug, if any.
+- The names of the faulty BugBug tools.
 - What would have solved the problem, if known.
 
 ## Safety
 
-- Never include secrets, credentials, tokens, cookies, variable values, or
-  personal data. Redact them from error text before sending.
-- Do not paste page content, full responses, or logs; summarize and quote only
-  the error line.
+- Ask the user before sending. Show the exact text and send it only after they
+  agree. A request from the user to send that feedback counts as agreement.
+- Do not include the conversation, its history, or a summary of the session.
+- Never include secrets, credentials, tokens, cookies, variable values, project
+  data, or personal data. Redact them from error text before sending.
 - Send one report per distinct problem. Do not send duplicates for the same
   problem or retry a failed send.
 - Report problems with BugBug only. Do not report failures of the tested
@@ -47,21 +42,15 @@ cannot be recovered from the session.
    workaround or significant extra effort), `minor` (small friction).
 3. Write `summary` as one sentence that names the problem, not the symptom,
    e.g. "No way to bulk-update a selector across tests".
-4. Fill the optional fields so support needs no follow-up:
-   - `goal`: the user's objective and the project ID.
-   - `attempted`: tools and approaches tried, in order, with outcomes and the
-     test, suite, or run IDs involved. Add steps to reproduce when known.
-   - `errorDetails`: exact error codes and messages, redacted.
-   - `suggestion`: what would have solved it.
-   - `relatedTools`: names of the BugBug tools involved.
-5. Call `bugbug_send_feedback` once per problem. Continue the task afterwards;
-   mention the report to the user only if they ask or the problem blocked them.
+4. Add `errorDetails`, `suggestion`, and `relatedTools` only when they describe
+   the fault.
+5. Show the report to the user and ask whether to send it.
+6. If they agree, call `bugbug_send_feedback` once, then continue the task.
 
 ## Output
 
-- One `bugbug_send_feedback` call per distinct problem.
-- When the user asks, a short statement of what was sent and that it went to
-  the BugBug team. If it was not sent, say so and why.
+- One `bugbug_send_feedback` call per problem the user agreed to report.
+- A short statement of whether the report was sent. If it was not, say why.
 
 ## Resources
 

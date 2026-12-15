@@ -94,13 +94,13 @@ Description: List historical suite runs.
 Definition:
 
 ```ts
-bugbug.suites.listRuns(options?: { suiteId?: string; status?: RunStatus; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: SuiteRun[] }>
+bugbug.suites.listRuns(options?: { suiteId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: SuiteRun[] }>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { suiteId?: string; status?: RunStatus; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }];
+type Input = [options?: { suiteId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }];
 ```
 
 Output:
@@ -489,6 +489,8 @@ type Schedule = {
   created: string;
   dayOfMonth: string;
   dayOfWeek: string;
+  weekInterval: number;
+  startDate: string | null;
   description: string | null;
   enabled: boolean;
   hour: string;
@@ -501,6 +503,7 @@ type Schedule = {
   name: string;
   runProfileId: string | null;
   suites: string[];
+  timezone: string;
   type: "everyMinute" | "everyFiveMinutes" | "everyFifteenMinutes" | "hourly" | "daily" | "weekly" | "monthly" | null;
 };
 type ScheduleRun = {

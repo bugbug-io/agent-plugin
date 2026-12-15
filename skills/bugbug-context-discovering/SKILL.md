@@ -1,6 +1,6 @@
 ---
 name: bugbug-context-discovering
-description: Discovers BugBug project, repository, and tested-application context. Always run this skill before any other BugBug skill, including test authoring, step authoring, selector authoring, test debugging, test refactoring, project reporting, or YAML work. Project list checks are exluded.
+description: Discovers BugBug project, repository, and tested-application context. Use before other BugBug skills when the target project or repository context is not yet known. Not needed to only list projects.
 ---
 
 # BugBug Context Discovering

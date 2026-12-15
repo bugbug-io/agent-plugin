@@ -3,7 +3,7 @@
   "skills": [
     {
       "name": "bugbug-context-discovering",
-      "description": "Discovers BugBug project, repository, and tested-application context. Always run this skill before any other BugBug skill, including test authoring, step authoring, selector authoring, test debugging, test refactoring, project reporting, or YAML work. Project list checks are exluded.",
+      "description": "Discovers BugBug project, repository, and tested-application context. Use before other BugBug skills when the target project or repository context is not yet known. Not needed to only list projects.",
       "resources": [
         "references/project-context.md",
         "references/repository-state.md",
@@ -16,7 +16,7 @@
     },
     {
       "name": "bugbug-feedback-reporting",
-      "description": "Collects problems with BugBug itself during an agent session (errors, missing features, confusing tool behavior, documentation gaps, workarounds) and sends one support-ready report per problem with bugbug_send_feedback. Use when a BugBug tool fails unexpectedly, the goal cannot be met with BugBug, or a workaround was needed.",
+      "description": "Sends the BugBug team a short description of a fault in BugBug itself (error, missing feature, confusing tool behavior, documentation gap) with bugbug_send_feedback, after the user agrees. Use when the user asks to report a BugBug problem or send feedback, or to offer a report when a BugBug fault blocked their goal.",
       "resources": [
         "assets/bugbug-icon.png"
       ],
