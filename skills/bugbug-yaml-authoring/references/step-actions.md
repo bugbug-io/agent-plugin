@@ -158,7 +158,10 @@ Required semantically: `file_source` or `project_artifact_id`. Optional: `select
 ### `mediaSource`
 
 Required: `media_source_kind` (`audio` or `video`). Optional: `file_source` or `project_artifact_id`
-(WAV, MP3, OGG, M4A or FLAC up to 60 s for audio, WebM/MP4 for video, max 10 MB); without a file the default fake device is used.
+(WAV, MP3, OGG, M4A or FLAC up to 60 s for audio, WebM/MP4 for video, max 10 MB); without a file the default fake device is used,
+which also stops a clip that is playing. The step plays the file into a microphone or camera the page already has open, and
+the next capture uses it too. A clip plays once, then the microphone is silent. Place the step after the app is ready to
+listen, and use one step per utterance. The step fails if an open device reports that it cannot start playback; a device that does not answer in time only logs a warning.
 
 ```yaml
 - action: mediaSource

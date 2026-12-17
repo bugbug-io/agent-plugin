@@ -207,6 +207,23 @@ type StepRunDetails = {
   status?: "recording" | "error" | "passed" | "failed" | "running" | "auto_retrying" | "stopped" | "queued" | "paused" | "skipped" | "initialized";
   error?: string | null;
   errorCode?: string | null;
+  failureDetails: {
+    code: string | null;
+    title: string;
+    message: string;
+    conditions: {
+      type: string;
+      message: string;
+    }[];
+    capturedError: string | null;
+    comparison: {
+      expected: string;
+      observed: string;
+      mode: "values" | "diff";
+    } | null;
+    timeoutSeconds: number | null;
+    stepRunId: string | null;
+  } | null;
   warning?: boolean;
   forceFailed?: boolean;
   ignoredFailed?: boolean;

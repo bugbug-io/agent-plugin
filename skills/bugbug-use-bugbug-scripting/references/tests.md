@@ -21,13 +21,13 @@ Description: List tests (one page). Pass `nextToken` back as `cursor` for the ne
 Definition:
 
 ```ts
-bugbug.tests.list(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; latestRun?: boolean; folderId?: string; noFolder?: boolean; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: TestSummary[] }>
+bugbug.tests.list(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; latestRun?: boolean; folderId?: string; noFolder?: boolean; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: TestSummary[] }>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; latestRun?: boolean; folderId?: string; noFolder?: boolean; cursor?: string; pageSize?: number }];
+type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; latestRun?: boolean; folderId?: string; noFolder?: boolean; cursor?: string; pageSize?: number }];
 ```
 
 Output:
@@ -45,13 +45,13 @@ Description: Every test matching the filters, across all pages, in ONE call (use
 Definition:
 
 ```ts
-bugbug.tests.getAll(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; latestRun?: boolean; folderId?: string; noFolder?: boolean; pageSize?: number }): Promise<TestSummary[]>
+bugbug.tests.getAll(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; latestRun?: boolean; folderId?: string; noFolder?: boolean; pageSize?: number }): Promise<TestSummary[]>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; latestRun?: boolean; folderId?: string; noFolder?: boolean; pageSize?: number }];
+type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; latestRun?: boolean; folderId?: string; noFolder?: boolean; pageSize?: number }];
 ```
 
 Output:
@@ -93,13 +93,13 @@ Description: List historical test runs, optionally filtered by test, status, or 
 Definition:
 
 ```ts
-bugbug.tests.listRuns(options?: { testId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: TestRun[] }>
+bugbug.tests.listRuns(options?: { testId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; runByUsers?: string[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: TestRun[] }>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { testId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }];
+type Input = [options?: { testId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; runByUsers?: string[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }];
 ```
 
 Output:

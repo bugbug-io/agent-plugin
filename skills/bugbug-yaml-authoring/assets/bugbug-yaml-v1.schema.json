@@ -2904,6 +2904,19 @@
           "default": false,
           "title": "Before After All Enabled",
           "type": "boolean"
+        },
+        "max_parallel_runs": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Parallel Runs"
         }
       },
       "required": [

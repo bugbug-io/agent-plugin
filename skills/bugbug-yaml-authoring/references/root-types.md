@@ -59,6 +59,7 @@ Optional/common fields:
 - `run_in_parallel`: boolean.
 - `auto_retry`: integer.
 - `auto_add_new_tests`: boolean.
+- `max_parallel_runs`: optional integer >= 1; caps how many runs of the suite run at once, manual runs included. Omit for no limit.
 
 `tests[]` fields:
 

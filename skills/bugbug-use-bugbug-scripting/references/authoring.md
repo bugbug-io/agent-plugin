@@ -194,13 +194,13 @@ Description: List reusable components (groups shared between tests).
 Definition:
 
 ```ts
-bugbug.components.list(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; folderId?: string; noFolder?: boolean; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: Group[] }>
+bugbug.components.list(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; folderId?: string; noFolder?: boolean; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: Group[] }>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; folderId?: string; noFolder?: boolean; cursor?: string; pageSize?: number }];
+type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; folderId?: string; noFolder?: boolean; cursor?: string; pageSize?: number }];
 ```
 
 Output:

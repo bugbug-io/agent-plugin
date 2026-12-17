@@ -22,13 +22,13 @@ Description: List suites (one page).
 Definition:
 
 ```ts
-bugbug.suites.list(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; latestRun?: boolean; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: SuiteSummary[] }>
+bugbug.suites.list(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; latestRun?: boolean; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: SuiteSummary[] }>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; latestRun?: boolean; cursor?: string; pageSize?: number }];
+type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; latestRun?: boolean; cursor?: string; pageSize?: number }];
 ```
 
 Output:
@@ -46,13 +46,13 @@ Description: Every suite matching the filters, across all pages, in ONE call.
 Definition:
 
 ```ts
-bugbug.suites.getAll(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; latestRun?: boolean; pageSize?: number }): Promise<SuiteSummary[]>
+bugbug.suites.getAll(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; latestRun?: boolean; pageSize?: number }): Promise<SuiteSummary[]>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; latestRun?: boolean; pageSize?: number }];
+type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created" | "modified" | "-modified"; createdBy?: string[]; createdAfter?: string; createdBefore?: string; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; latestRun?: boolean; pageSize?: number }];
 ```
 
 Output:
@@ -94,13 +94,13 @@ Description: List historical suite runs.
 Definition:
 
 ```ts
-bugbug.suites.listRuns(options?: { suiteId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: SuiteRun[] }>
+bugbug.suites.listRuns(options?: { suiteId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; runByUsers?: string[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: SuiteRun[] }>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { suiteId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }];
+type Input = [options?: { suiteId?: string; status?: RunStatus; runBy?: ('user' | 'agent' | 'cli' | 'api' | 'schedule')[]; runByUsers?: string[]; ordering?: '-started' | 'started'; startedAfter?: string; startedBefore?: string; cursor?: string; pageSize?: number }];
 ```
 
 Output:
@@ -286,13 +286,13 @@ Description: Create a suite. Get a runProfileId from bugbug.profiles.list.
 Definition:
 
 ```ts
-bugbug.suites.create(suite: { runProfileId: string; name?: string; notes?: string; autoAddNewTests?: boolean; autoRetry?: number; runInParallel?: boolean; tests?: string[]; beforeAfterAllEnabled?: boolean; beforeAll?: string[]; afterAll?: string[]; browserStateSourceTestId?: string | null }): Promise<Suite>
+bugbug.suites.create(suite: { runProfileId: string; name?: string; notes?: string; autoAddNewTests?: boolean; autoRetry?: number; runInParallel?: boolean; maxParallelRuns?: number | null; tests?: string[]; beforeAfterAllEnabled?: boolean; beforeAll?: string[]; afterAll?: string[]; browserStateSourceTestId?: string | null }): Promise<Suite>
 ```
 
 Input:
 
 ```ts
-type Input = [suite: { runProfileId: string; name?: string; notes?: string; autoAddNewTests?: boolean; autoRetry?: number; runInParallel?: boolean; tests?: string[]; beforeAfterAllEnabled?: boolean; beforeAll?: string[]; afterAll?: string[]; browserStateSourceTestId?: string | null }];
+type Input = [suite: { runProfileId: string; name?: string; notes?: string; autoAddNewTests?: boolean; autoRetry?: number; runInParallel?: boolean; maxParallelRuns?: number | null; tests?: string[]; beforeAfterAllEnabled?: boolean; beforeAll?: string[]; afterAll?: string[]; browserStateSourceTestId?: string | null }];
 ```
 
 Output:
@@ -310,13 +310,13 @@ Description: Partially update a suite. `tests` replaces the whole list of test I
 Definition:
 
 ```ts
-bugbug.suites.update(suiteId: string, patch: { runProfileId?: string; name?: string; notes?: string; autoAddNewTests?: boolean; autoRetry?: number; runInParallel?: boolean; tests?: string[]; beforeAfterAllEnabled?: boolean; beforeAll?: string[]; afterAll?: string[]; browserStateSourceTestId?: string | null }): Promise<Suite>
+bugbug.suites.update(suiteId: string, patch: { runProfileId?: string; name?: string; notes?: string; autoAddNewTests?: boolean; autoRetry?: number; runInParallel?: boolean; maxParallelRuns?: number | null; tests?: string[]; beforeAfterAllEnabled?: boolean; beforeAll?: string[]; afterAll?: string[]; browserStateSourceTestId?: string | null }): Promise<Suite>
 ```
 
 Input:
 
 ```ts
-type Input = [suiteId: string, patch: { runProfileId?: string; name?: string; notes?: string; autoAddNewTests?: boolean; autoRetry?: number; runInParallel?: boolean; tests?: string[]; beforeAfterAllEnabled?: boolean; beforeAll?: string[]; afterAll?: string[]; browserStateSourceTestId?: string | null }];
+type Input = [suiteId: string, patch: { runProfileId?: string; name?: string; notes?: string; autoAddNewTests?: boolean; autoRetry?: number; runInParallel?: boolean; maxParallelRuns?: number | null; tests?: string[]; beforeAfterAllEnabled?: boolean; beforeAll?: string[]; afterAll?: string[]; browserStateSourceTestId?: string | null }];
 ```
 
 Output:
@@ -384,13 +384,13 @@ Description: List schedules (one page).
 Definition:
 
 ```ts
-bugbug.schedules.list(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: Schedule[] }>
+bugbug.schedules.list(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; cursor?: string; pageSize?: number }): Promise<{ count: number; nextToken: string | null; results: Schedule[] }>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; cursor?: string; pageSize?: number }];
+type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; cursor?: string; pageSize?: number }];
 ```
 
 Output:
@@ -408,13 +408,13 @@ Description: List all schedules, following pagination.
 Definition:
 
 ```ts
-bugbug.schedules.getAll(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; pageSize?: number }): Promise<Schedule[]>
+bugbug.schedules.getAll(options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; pageSize?: number }): Promise<Schedule[]>
 ```
 
 Input:
 
 ```ts
-type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; pageSize?: number }];
+type Input = [options?: { query?: string; ordering?: "name" | "-name" | "created" | "-created"; createdVia?: ("webapp" | "recorder" | "mcp" | "ai_agent" | "cli" | "api" | "system" | "unknown")[]; pageSize?: number }];
 ```
 
 Output:
@@ -537,6 +537,7 @@ type Suite = {
     [key: string]: unknown;
   }[];
   browserStateSourceTestId: string | null;
+  maxParallelRuns: number | null;
   runInParallel: boolean;
   runProfileId: string | null;
   tests: {
@@ -654,6 +655,23 @@ type SuiteRunSummary = {
     errorCode: string | null;
     isAutoRetried: boolean;
     webappUrl?: string;
+    failureDetails?: {
+      code: string | null;
+      title: string;
+      message: string;
+      conditions: {
+        type: string;
+        message: string;
+      }[];
+      capturedError: string | null;
+      comparison: {
+        expected: string;
+        observed: string;
+        mode: "values" | "diff";
+      } | null;
+      timeoutSeconds: number | null;
+      stepRunId: string | null;
+    };
     failingStep: {
       stepRunId: string;
       stepId: string | null;
@@ -683,6 +701,7 @@ type SuiteSummary = {
     [key: string]: unknown;
   }[];
   browserStateSourceTestId: string | null;
+  maxParallelRuns: number | null;
   runInParallel: boolean;
   runProfileId: string | null;
   tests: {

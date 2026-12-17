@@ -136,6 +136,10 @@ judgment behind it; *Process Flow* below owns the branching.
      `references/email-flows.md` and use the per-run BugBug Inbox mailbox. Never
      hardcode a mailbox address; a fixed address collides with itself on the
      second run.
+   - For flows that listen to a microphone or camera — voice assistants,
+     dictation, video calls — read `references/voice-assistant-flows.md`. Play
+     the clip with a `mediaSource` step after the app shows its listening state,
+     not with a project or test file that starts at capture.
    - MCP tool: `bugbug_create_steps`
 
 7. **Add action steps** Waits target observable
@@ -299,4 +303,6 @@ Resolve bundled resource paths relative to this skill directory.
 - Read `references/community-best-practices.md` for maintainability review.
 - Read `references/email-flows.md` before authoring any flow that depends on a
   received email.
+- Read `references/voice-assistant-flows.md` before authoring any flow that
+  depends on a microphone or camera.
 - Read `references/tagging.md` before any tag mutation.
