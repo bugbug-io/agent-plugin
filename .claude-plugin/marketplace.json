@@ -1,6 +1,6 @@
 {
   "name": "bugbug",
-  "description": "Development marketplace for BugBug Plugin.",
+  "description": "Official BugBug plugin marketplace.",
   "owner": {
     "name": "BugBug.io"
   },
@@ -8,7 +8,7 @@
     {
       "name": "bugbug",
       "description": "BugBug test automation workflows for AI agents",
-      "version": "14.33.1",
+      "version": "14.33.2",
       "source": "./",
       "author": {
         "name": "BugBug.io"

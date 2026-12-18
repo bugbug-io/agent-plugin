@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bugbug",
-  "version": "14.33.1",
+  "version": "14.33.2",
   "description": "BugBug test automation workflows for AI agents",
   "author": {
     "name": "BugBug.io",
@@ -34,7 +34,7 @@
         "websiteURL": "https://bugbug.io",
         "supportURL": "https://bugbug.io/contact/",
         "privacyPolicyURL": "https://bugbug.io/privacy-policy/",
-        "termsOfServiceURL": "https://bugbug.io/terms-and-conditions/",
+        "termsOfServiceURL": "https://bugbug.io/terms-of-service/",
         "composerIcon": "./assets/openai/composer-icon.png",
         "logo": "./assets/bugbug-icon.png",
         "screenshots": [],

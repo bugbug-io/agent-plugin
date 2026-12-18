@@ -2,7 +2,7 @@
   "name": "bugbug",
   "displayName": "BugBug",
   "description": "BugBug test automation workflows for AI agents",
-  "version": "14.33.1",
+  "version": "14.33.2",
   "author": {
     "name": "BugBug.io"
   },
@@ -12,6 +12,6 @@
   "icon": "./assets/openai/directory-icon.png",
   "privacyPolicyUrl": "https://bugbug.io/privacy-policy/",
   "supportUrl": "https://bugbug.io/contact/",
-  "termsOfServiceUrl": "https://bugbug.io/terms-and-conditions/",
+  "termsOfServiceUrl": "https://bugbug.io/terms-of-service/",
   "keywords": ["bugbug","skills","mcp","testing","automation","ai","agents","workflow","diagnosis","authoring","integration","plugin"]
 }

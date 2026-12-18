@@ -5,14 +5,14 @@
     "email": "info@bugbug.io"
   },
   "metadata": {
-    "description": "Development marketplace for BugBug Plugin.",
-    "version": "14.33.1"
+    "description": "Official BugBug plugin marketplace.",
+    "version": "14.33.2"
   },
   "plugins": [
     {
       "name": "bugbug",
       "description": "BugBug test automation workflows for AI agents",
-      "version": "14.33.1",
+      "version": "14.33.2",
       "source": "./"
     }
   ]
