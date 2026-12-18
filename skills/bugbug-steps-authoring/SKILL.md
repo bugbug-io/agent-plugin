@@ -31,8 +31,10 @@ description: Creates and updates BugBug test steps. Use when choosing step types
 ## Workflow
 
 1. Read `references/step-type-routing.md` to choose the most specific step type.
-2. Read `steps/{stepType}.md` after choosing each step type and double-check
-   required fields before creating or updating the step.
+2. Read the field definitions after choosing step types and double-check
+   required fields before creating or updating steps: `steps/steps-core.md` covers
+   common fields, `click`, `type`, `assert`, and `goto`; read
+   `steps/{stepType}.md` for any other type.
 3. For step types that require `selectorsPresets`, provide selectors backed by
    observed DOM evidence. Load `bugbug-selectors-authoring` first.
 4. For `assert` and `ifCondition`, read `references/assertion-routing.md` before
@@ -61,4 +63,6 @@ Resolve bundled resource paths relative to this skill directory.
 - `assets/bugbug-icon.png` is the OpenAI UI icon for this skill.
 - Read `references/step-type-routing.md` for choosing the correct step type.
 - Read `references/assertion-routing.md` for choosing assertion fields.
-- Read generated `steps/` files for full step payload definitions.
+- Read generated `steps/steps-core.md` for common fields plus `click`, `type`,
+  `assert`, and `goto` in one file.
+- Read the other generated `steps/` files for full step payload definitions.

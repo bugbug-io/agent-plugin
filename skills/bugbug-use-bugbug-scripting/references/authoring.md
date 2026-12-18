@@ -263,7 +263,7 @@ type Output = StepDetails;
 
 Permission: write
 
-Description: Create one step; for several steps use bugbug.steps.createMany. The bugbug-steps-authoring skill (steps/{stepType}.md) documents the fields of each type; waitingConditions can only be set by bugbug.steps.update.
+Description: Create one step; for several steps use bugbug.steps.createMany. The bugbug-steps-authoring skill (its steps-core reference for click, type, assert and goto, steps/{stepType}.md for other types) documents the fields of each type; waitingConditions can only be set by bugbug.steps.update.
 
 Definition:
 

@@ -2,6 +2,9 @@
 
 # BugBug Agent Plugin
 
+Official BugBug MCP server and agent plugin. Listed in the MCP Registry as
+`io.bugbug/mcp`.
+
 Install BugBug's skills and hosted MCP connection into your AI client with the
 BugBug CLI:
 

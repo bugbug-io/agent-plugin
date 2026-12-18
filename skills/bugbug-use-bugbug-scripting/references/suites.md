@@ -676,6 +676,7 @@ type SuiteRunSummary = {
       stepRunId: string;
       stepId: string | null;
       stepType: string | null;
+      stepName: string | null;
       status: string | null;
       errorCode: string | null;
       error: string | null;

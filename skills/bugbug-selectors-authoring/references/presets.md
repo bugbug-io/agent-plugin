@@ -32,9 +32,13 @@ express a **relationship** between elements; selectors inside one group express
 
 Fields on each level:
 
-- **Preset** — `id`, `isActive`, `isCustom`, `selectorsGroups[]`.
-- **Group** — `id`, `relation`, `selectors[]`.
-- **Selector** — `id`, `type`, `selector`, `isActive`, `score`.
+- **Preset** — `isActive`, `isCustom`, `selectorsGroups[]`.
+- **Group** — `relation`, `selectors[]`.
+- **Selector** — `type`, `selector`, `isActive`, `score`.
+
+Each level also has an `id`, which must be a UUID. Omit it for a new preset,
+group or selector: the API generates one. When editing, keep the `id` the API
+returned. Never invent one such as `p1`; the write is rejected.
 
 Selector `type` is one of `XPath`, `customXPath` or `customCSS`.
 
@@ -84,16 +88,13 @@ The common case: one group, one selector, no relationship.
 ```json
 [
   {
-    "id": "preset-direct",
     "isActive": true,
     "isCustom": true,
     "selectorsGroups": [
       {
-        "id": "group-target",
         "relation": "descendant",
         "selectors": [
           {
-            "id": "selector-target",
             "type": "XPath",
             "selector": "//button[@data-testid='save']",
             "isActive": true,
@@ -118,16 +119,13 @@ only unique within a region.
 ```json
 [
   {
-    "id": "preset-child-target",
     "isActive": true,
     "isCustom": true,
     "selectorsGroups": [
       {
-        "id": "group-parent",
         "relation": "descendant",
         "selectors": [
           {
-            "id": "selector-parent",
             "type": "XPath",
             "selector": "//section[@data-testid='settings-panel']",
             "isActive": true,
@@ -136,11 +134,9 @@ only unique within a region.
         ]
       },
       {
-        "id": "group-child",
         "relation": "descendant",
         "selectors": [
           {
-            "id": "selector-child",
             "type": "XPath",
             "selector": ".//div[contains(@class,'row')]",
             "isActive": true,
@@ -149,11 +145,9 @@ only unique within a region.
         ]
       },
       {
-        "id": "group-target",
         "relation": "descendant",
         "selectors": [
           {
-            "id": "selector-target",
             "type": "XPath",
             "selector": ".//button[normalize-space()='Edit']",
             "isActive": true,
@@ -181,16 +175,13 @@ but its label text is reliable.
 ```json
 [
   {
-    "id": "preset-sibling",
     "isActive": true,
     "isCustom": true,
     "selectorsGroups": [
       {
-        "id": "group-element",
         "relation": "descendant",
         "selectors": [
           {
-            "id": "selector-element",
             "type": "XPath",
             "selector": "//label[normalize-space()='Email']",
             "isActive": true,
@@ -199,11 +190,9 @@ but its label text is reliable.
         ]
       },
       {
-        "id": "group-sibling",
         "relation": "sibling",
         "selectors": [
           {
-            "id": "selector-sibling",
             "type": "XPath",
             "selector": ".//input",
             "isActive": true,
@@ -228,16 +217,13 @@ this to act on a row's controls when the row is identified by its text.
 ```json
 [
   {
-    "id": "preset-parent-sibling",
     "isActive": true,
     "isCustom": true,
     "selectorsGroups": [
       {
-        "id": "group-element",
         "relation": "descendant",
         "selectors": [
           {
-            "id": "selector-element",
             "type": "XPath",
             "selector": "//span[normalize-space()='Item name']",
             "isActive": true,
@@ -246,11 +232,9 @@ this to act on a row's controls when the row is identified by its text.
         ]
       },
       {
-        "id": "group-parent",
         "relation": "ancestor",
         "selectors": [
           {
-            "id": "selector-parent",
             "type": "XPath",
             "selector": ".//div[contains(@class,'card')]",
             "isActive": true,
@@ -259,11 +243,9 @@ this to act on a row's controls when the row is identified by its text.
         ]
       },
       {
-        "id": "group-parent-sibling",
         "relation": "sibling",
         "selectors": [
           {
-            "id": "selector-parent-sibling",
             "type": "XPath",
             "selector": ".//div[contains(@class,'card-actions')]",
             "isActive": true,
@@ -288,16 +270,13 @@ YAML. Prefer XPath unless the CSS form is genuinely clearer.
 ```json
 [
   {
-    "id": "preset-direct-css",
     "isActive": true,
     "isCustom": true,
     "selectorsGroups": [
       {
-        "id": "group-target-css",
         "relation": "descendant",
         "selectors": [
           {
-            "id": "selector-target-css",
             "type": "customCSS",
             "selector": "button[data-testid='save']",
             "isActive": true,
