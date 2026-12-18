@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/bugbug-wordmark-dark.png">
-    <img src="assets/bugbug-wordmark-light.png" alt="BugBug" width="280">
-  </picture>
+  <img src="assets/bugbug-wordmark-light.png" alt="BugBug" width="280">
 </p>
 
 <h1 align="center">BugBug MCP Server &amp; Agent Plugin</h1>
