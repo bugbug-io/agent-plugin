@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://docs.bugbug.io/ai-testing/mcp",
-  "version": "14.33.2",
+  "version": "14.34.0",
   "remotes": [
     {
       "type": "streamable-http",
