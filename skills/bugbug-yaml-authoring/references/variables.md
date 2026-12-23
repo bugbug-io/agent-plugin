@@ -1,6 +1,6 @@
 # Variables
 
-Use this file when YAML contains `{{name}}` interpolation, profile variables, or local variables, or when a component needs different values per test.
+Use this file when YAML contains `{{name}}` interpolation, profile variables, local variables or repeat loop variables, or when a component needs different values per test.
 
 ## Interpolation
 
@@ -25,7 +25,7 @@ variables:
     has_secret_value: true
 ```
 
-Required fields are `name`, `key`, and `type`. `value`, `description`, and `has_secret_value` are optional. For secrets, prefer `value: null` or a placeholder and set `has_secret_value: true`.
+Required fields are `name`, `key`, and `type`. Give a `key` or `local_variable_name` only ASCII letters, digits, `_` and `-` (max 50), and not a built-in variable name or `repeat`, which is reserved for the repeat loop variables. The app and API reject other new names. `value`, `description`, and `has_secret_value` are optional. For secrets, prefer `value: null` or a placeholder and set `has_secret_value: true`.
 
 ## Local Variables
 
@@ -44,6 +44,27 @@ Required fields are `name`, `key`, and `type`. `value`, `description`, and `has_
 - `element`: read from the selected element.
 - `value`: use `value`.
 - `evaluate`: run `code`; set `is_target_document: true` when the code should execute in the target document.
+
+## Repeat Loop Variables
+
+Steps inside a `repeat` block's `conditional_steps` can use these variables. They resolve only inside the block.
+
+- `{{repeat.index}}`: the current iteration, counted from 0.
+- `{{repeat.number}}`: the current iteration, counted from 1 (as in run results: "Iteration 1 of 5").
+- `{{repeat.total}}`: the number of iterations; empty in a `repeat_source: until` loop, which has no total and no `repeat.item`.
+- `{{repeat.item}}`: for a `value` count, the same as `repeat.index`; for a txt file, the line; for a csv file, the whole row; for a `selector`, the element's text.
+- `{{repeat.item.email}}` or `{{repeat.item["First Name"]}}`: csv only, one column of the current row. Use the bracket form for names with spaces or special characters; for a name with a double quote use single quotes (`{{repeat.item['Size "XL"']}}`), and write a backslash in a name twice.
+
+```yaml
+- action: repeat
+  action_details:
+    file_source: "artifacts/users.csv"
+  conditional_steps:
+    - action: type
+      action_details:
+        selector: "xpath=//input[@name='email']"
+        value: "{{repeat.item.email}}"
+```
 
 ## Parametrizing Components
 

@@ -1,0 +1,25 @@
+schema_version: '1.0'
+schema_type: test
+data:
+  name: 'Load more results'
+  slug: 'load-more-results'
+  runtime: browser
+  screen_size: desktop
+  tags: []
+  groups:
+    - group_name: 'Load more'
+      slug: 'load-more'
+      steps:
+        - action: goto
+          name: 'Open results'
+          action_details:
+            url: 'https://example.com/results'
+        - action: repeat
+          name: 'Load three more pages'
+          action_details:
+            value: '3'
+          conditional_steps:
+            - action: click
+              name: 'Load page {{repeat.number}}'
+              action_details:
+                selector: 'css=button.load-more'

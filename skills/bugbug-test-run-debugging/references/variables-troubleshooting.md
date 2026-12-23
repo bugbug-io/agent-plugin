@@ -81,6 +81,22 @@ Decide which of the three states the evidence supports. Do not proceed until one
     string.
 - **Built-in variable**: variables reported with `isBuiltIn` are runtime-provided. Do not attempt
   to create or override them; if one is empty, treat it as an environment problem.
+- **Repeat variable**: `{{repeat.index}}`, `{{repeat.number}}`, `{{repeat.total}}` and
+  `{{repeat.item}}` (with csv columns such as `{{repeat.item.email}}`) resolve only
+  inside a `repeat` block. A literal token means the step sits outside the block or the csv column
+  name is misspelled. Find the failing iteration from the step run: `loopIteration` is counted
+  from 0 (reports show it from 1, "Iteration 3 of 5") and `loopItem` holds the txt line, the
+  first column of the csv row, or the element text (null for a count repeat). The run of an elements repeat step has `loopItems`,
+  the texts captured when the step ran. An elements repeat with no visible match
+  fails the repeat step (with Continue on failure its block is skipped); check the selector before the variables.
+  An until repeat has a step run of the repeat step per condition check (`loopIteration` null
+  before the first iteration, then the number of completed iterations); a check that is still
+  false after `repeatMaxIterations` iterations fails with `REPEAT_UNTIL_LIMIT_REACHED`.
+  Inside the block `repeat` is reserved: a project, profile or local variable named `repeat`
+  is hidden there, so `{{repeat}}` or `{{repeat.<x>}}` never reads it. `{{repeat}}` on its own
+  fails there with `VARIABLE_DOES_NOT_EXIST`, even when such a variable exists. Rename that variable.
+  New variables can't be named `repeat` (`reservedVariableName`); only variables created before
+  that rule can still have the name.
 
 ### 4. Confirm before repairing
 
@@ -98,6 +114,7 @@ Decide which of the three states the evidence supports. Do not proceed until one
 | Key exists, but not in the run's profile | Profile/config problem | Repair Guidance below |
 | Secret still holds the temporary placeholder | Profile/config problem | Ask the user; never write the value |
 | `setLocalVariable` with `source: element` captured nothing | Selector problem | `references/selectors-troubleshooting.md` |
+| Literal `{{repeat.item}}` or another repeat variable | Unresolved variable: step outside the `repeat` block or wrong csv column | Repair Guidance below |
 | Value resolved but semantically wrong | Test data problem | Repair Guidance below |
 | Element hidden/disabled because required data is missing | Waiting-condition or product state | `references/waiting-conditions-results-check.md` |
 | Assertion compared against a resolved-but-stale value | Assertion problem | `references/assertion-troubleshooting.md` |

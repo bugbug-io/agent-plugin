@@ -42,8 +42,12 @@ description: Creates and updates BugBug test steps. Use when choosing step types
 5. For visual checks, use `selectorsPresets` for `elementVisualRegression`.
    `pageVisualRegression` does not require selectors. Both accept
    `visualRegressionMaxDiff`.
-6. Add `blockId` when the step belongs to a conditional block. Use the owning
-   `ifCondition` step id.
+6. Add `blockId` when the step belongs to a block: the id BugBug returned for
+   the owning `ifCondition` or `repeat` step. Create the block step first, then
+   create its steps in a later call; `atIndex: null` adds each one at the end of
+   the block, and an explicit `atIndex` must fall inside the block. Blocks are
+   single-level: never put an `ifCondition` or `repeat` inside a `repeat`, or a
+   `repeat` inside an `ifCondition`.
 7. Read the focused create or update schema for each step type before calling
    BugBug MCP mutation tools.
 8. Name steps in product language. Avoid generic names like "Step 1" or "Click

@@ -73,7 +73,7 @@ Description: Get failure-focused details of a step run together with its step de
 Definition:
 
 ```ts
-bugbug.debug.failedStepRun(stepRunId: string): Promise<{ stepName; stepType; selectorsPresets; errorCode; errorMessage; errorDocUri; screenshots; expectedValue; observedValue; observedDiff; maxDiff }>
+bugbug.debug.failedStepRun(stepRunId: string): Promise<{ stepName; stepType; loopIteration; loopItem; selectorsPresets; errorCode; errorMessage; errorDocUri; screenshots; expectedValue; observedValue; observedDiff; maxDiff }>
 ```
 
 Input:
@@ -85,7 +85,7 @@ type Input = [stepRunId: string];
 Output:
 
 ```ts
-type Output = { stepName; stepType; selectorsPresets; errorCode; errorMessage; errorDocUri; screenshots; expectedValue; observedValue; observedDiff; maxDiff };
+type Output = { stepName; stepType; loopIteration; loopItem; selectorsPresets; errorCode; errorMessage; errorDocUri; screenshots; expectedValue; observedValue; observedDiff; maxDiff };
 ```
 
 ### bugbug.debug.queryConsoleLogs
@@ -286,5 +286,8 @@ type StepRunDetails = {
     pageCount: number;
     warnings: string[];
   } | null;
+  loopIteration: number | null;
+  loopItem: string | null;
+  loopItems: string[] | null;
 };
 ```

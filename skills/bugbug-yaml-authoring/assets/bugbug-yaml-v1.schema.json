@@ -166,13 +166,11 @@
               "additionalProperties": false,
               "properties": {
                 "value": {
+                  "default": "",
                   "title": "Value",
                   "type": "string"
                 }
               },
-              "required": [
-                "value"
-              ],
               "title": "AnswerPromptConfigSchema",
               "type": "object"
             },
@@ -254,6 +252,7 @@
                 "assertion_attribute_name": {
                   "anyOf": [
                     {
+                      "maxLength": 255,
                       "type": "string"
                     },
                     {
@@ -541,6 +540,7 @@
               "additionalProperties": false,
               "properties": {
                 "code": {
+                  "minLength": 1,
                   "title": "Code",
                   "type": "string"
                 }
@@ -588,12 +588,14 @@
               "additionalProperties": false,
               "properties": {
                 "url": {
+                  "minLength": 1,
                   "title": "Url",
                   "type": "string"
                 },
                 "username": {
                   "anyOf": [
                     {
+                      "maxLength": 255,
                       "type": "string"
                     },
                     {
@@ -606,6 +608,7 @@
                 "password": {
                   "anyOf": [
                     {
+                      "maxLength": 255,
                       "type": "string"
                     },
                     {
@@ -659,14 +662,63 @@
               "additionalProperties": false,
               "properties": {
                 "value": {
+                  "default": "",
                   "title": "Value",
                   "type": "string"
                 }
               },
-              "required": [
-                "value"
-              ],
               "title": "OpenInboxConfigSchema",
+              "type": "object"
+            },
+            {
+              "properties": {
+                "selector": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Selector"
+                },
+                "drop_selector": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Drop Selector"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "file_viewer_source": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/FileViewerSource"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "title": "OpenFileInViewerConfigSchema",
               "type": "object"
             },
             {
@@ -747,6 +799,7 @@
                 "assertion_attribute_name": {
                   "anyOf": [
                     {
+                      "maxLength": 255,
                       "type": "string"
                     },
                     {
@@ -786,6 +839,213 @@
                 "assertion_type"
               ],
               "title": "IfConditionConfigSchema",
+              "type": "object"
+            },
+            {
+              "properties": {
+                "selector": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Selector"
+                },
+                "drop_selector": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Drop Selector"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "repeat_source": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "times",
+                        "file",
+                        "elements",
+                        "until"
+                      ],
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Repeat Source"
+                },
+                "value": {
+                  "default": "",
+                  "title": "Value",
+                  "type": "string"
+                },
+                "project_artifact_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Project Artifact Id"
+                },
+                "file_source": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "File Source"
+                },
+                "repeat_max_iterations": {
+                  "anyOf": [
+                    {
+                      "maximum": 1000,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Repeat Max Iterations"
+                },
+                "repeat_iteration_delay": {
+                  "anyOf": [
+                    {
+                      "maximum": 300,
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Repeat Iteration Delay"
+                },
+                "assertion_property": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/StepAssertionProperty"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "assertion_type": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/StepAssertionType"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "assertion_case_insensitive": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Assertion Case Insensitive"
+                },
+                "assertion_expected_value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Assertion Expected Value"
+                },
+                "assertion_attribute_name": {
+                  "anyOf": [
+                    {
+                      "maxLength": 255,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Assertion Attribute Name"
+                },
+                "assertion_java_script": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Assertion Java Script"
+                },
+                "assertion_variable_name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Assertion Variable Name"
+                }
+              },
+              "title": "RepeatConfigSchema",
               "type": "object"
             },
             {
@@ -942,6 +1202,84 @@
             {
               "additionalProperties": false,
               "properties": {
+                "url": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Url"
+                },
+                "username": {
+                  "anyOf": [
+                    {
+                      "maxLength": 255,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Username"
+                },
+                "password": {
+                  "anyOf": [
+                    {
+                      "maxLength": 255,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Password"
+                }
+              },
+              "title": "NewTabConfigSchema",
+              "type": "object"
+            },
+            {
+              "properties": {
+                "selector": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Selector"
+                },
+                "drop_selector": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Drop Selector"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
                 "scroll_inside": {
                   "$ref": "#/definitions/StepScrollInside"
                 },
@@ -1042,6 +1380,7 @@
                   "$ref": "#/definitions/StepTypeSelect"
                 },
                 "value": {
+                  "default": "",
                   "title": "Value",
                   "type": "string"
                 },
@@ -1052,8 +1391,7 @@
                 }
               },
               "required": [
-                "select_type",
-                "value"
+                "select_type"
               ],
               "title": "SelectConfigSchema",
               "type": "object"
@@ -1095,6 +1433,8 @@
               "additionalProperties": false,
               "properties": {
                 "local_variable_name": {
+                  "maxLength": 255,
+                  "minLength": 1,
                   "title": "Local Variable Name",
                   "type": "string"
                 },
@@ -1867,12 +2207,14 @@
       "additionalProperties": false,
       "properties": {
         "component_name": {
+          "maxLength": 255,
           "title": "Component Name",
           "type": "string"
         },
         "slug": {
           "anyOf": [
             {
+              "maxLength": 255,
               "type": "string"
             },
             {
@@ -2049,6 +2391,14 @@
       "title": "ExecutionConfigSchema",
       "type": "object"
     },
+    "FileViewerSource": {
+      "enum": [
+        "element",
+        "download"
+      ],
+      "title": "FileViewerSource",
+      "type": "string"
+    },
     "FolderEnvelopeSchema": {
       "properties": {
         "schema_version": {
@@ -2151,10 +2501,12 @@
       "additionalProperties": false,
       "properties": {
         "group_name": {
+          "maxLength": 255,
           "title": "Group Name",
           "type": "string"
         },
         "slug": {
+          "maxLength": 255,
           "title": "Slug",
           "type": "string"
         },
@@ -2232,6 +2584,7 @@
       "additionalProperties": false,
       "properties": {
         "name": {
+          "maxLength": 128,
           "title": "Name",
           "type": "string"
         },
@@ -2363,6 +2716,7 @@
       "additionalProperties": false,
       "properties": {
         "name": {
+          "maxLength": 100,
           "title": "Name",
           "type": "string"
         },
@@ -2724,6 +3078,7 @@
         "name": {
           "anyOf": [
             {
+              "maxLength": 255,
               "type": "string"
             },
             {
@@ -2841,6 +3196,7 @@
       "enum": [
         "goto",
         "openInbox",
+        "openFileInViewer",
         "goBack",
         "goForward",
         "type",
@@ -2867,6 +3223,7 @@
         "reloadPage",
         "pasteFromClipboard",
         "ifCondition",
+        "repeat",
         "elementVisualRegression",
         "pageVisualRegression",
         "accessibilityCheck",
@@ -2955,6 +3312,7 @@
       "additionalProperties": false,
       "properties": {
         "suite_name": {
+          "maxLength": 100,
           "title": "Suite Name",
           "type": "string"
         },
@@ -3211,6 +3569,7 @@
         "slug": {
           "anyOf": [
             {
+              "maxLength": 255,
               "type": "string"
             },
             {
@@ -3221,6 +3580,7 @@
           "title": "Slug"
         },
         "name": {
+          "maxLength": 255,
           "title": "Name",
           "type": "string"
         },

@@ -65,8 +65,10 @@ description: Creates, edits, reviews, validates, repairs, summarizes, and explai
   folder (it wins over a folder recorded in a ZIP; without it a new test lands
   in the project root). To change an existing test, import with
   `--conflict-mode overwrite`: the test keeps its identity, folder and history,
-  and nested `if` steps keep their structure. Never delete the test and
-  re-import it.
+  and nested `if` and `repeat` blocks keep their structure. Never delete the
+  test and re-import it. Report every line under `Warnings:` in the import
+  output to the user: those steps were imported without their file and must
+  get one before the test runs.
 - **Resolve a schema conflict**: Use the live `sourceUrl` recorded in
   `assets/schema-metadata.json` only when the bundled schema conflicts with a
   current import response.

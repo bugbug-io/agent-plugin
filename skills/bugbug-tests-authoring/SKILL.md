@@ -106,7 +106,9 @@ judgment behind it; *Process Flow* below owns the branching.
    - Use variables for base URLs, tenant data, and repeated form values.
    - For secrets, accept the tool's temporary value and tell the user to replace
      it through the returned BugBug URL. Never invent a secret.
-   - Use camelCase for variable name.
+   - Use camelCase for variable name. Names may contain only ASCII letters,
+     digits, `_` and `-` (max 50), can't be a built-in variable name, and can't
+     be `repeat`, which is reserved for Repeat step variables.
    - MCP tools: `bugbug_get_variables_list`, `bugbug_create_new_variable`
 
 4. **Create the test shell**

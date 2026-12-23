@@ -376,12 +376,12 @@ type Output = Test;
 
 Permission: write
 
-Description: Create a test from BugBug YAML (raw text) or a ZIP export (base64). Pass folderId to import into an existing test folder (default: project root). The bugbug-yaml-authoring skill documents the YAML format.
+Description: Create a test from BugBug YAML (raw text) or a ZIP export (base64). The imported test id is entityIds.tests[0]. warnings lists steps whose file is neither in the ZIP nor in the project files: they are imported without the file. Pass folderId to import into an existing test folder (default: project root). The bugbug-yaml-authoring skill documents the YAML format.
 
 Definition:
 
 ```ts
-bugbug.tests.import(options: { format: "yaml" | "zip"; payload: string; folderId?: string }): Promise<TestSummary>
+bugbug.tests.import(options: { format: "yaml" | "zip"; payload: string; folderId?: string }): Promise<{ status: string; entityIds: { tests?: string[] }; warnings: { code: string; message: string; stepName: string | null; fileName: string | null }[] }>
 ```
 
 Input:
@@ -393,14 +393,14 @@ type Input = [options: { format: "yaml" | "zip"; payload: string; folderId?: str
 Output:
 
 ```ts
-type Output = TestSummary;
+type Output = { status: string; entityIds: { tests?: string[] }; warnings: { code: string; message: string; stepName: string | null; fileName: string | null }[] };
 ```
 
 ### bugbug.tests.updateStepPosition
 
 Permission: write
 
-Description: Move a step to a zero-based position, optionally into another test group (test.groups[].id) or an if-condition block (blockId; null moves it out).
+Description: Move a step to a zero-based position, optionally into another test group (test.groups[].id) or an ifCondition or repeat block (blockId; null moves it out). Moving an ifCondition or repeat step moves its whole block. Blocks cannot be nested.
 
 Definition:
 
@@ -534,6 +534,7 @@ type StepRunScreenshot = {
   id: string;
   stepId: string | null;
   screenshotUrl: string;
+  loopIteration: number | null;
 };
 type Test = {
   folderId?: string | null;
@@ -587,7 +588,21 @@ type TestRun = {
   sequence: number | null;
   started: string | null;
   status: "recording" | "error" | "passed" | "failed" | "running" | "auto_retrying" | "stopped" | "queued" | "paused" | "skipped" | "initialized";
-  stepsRuns: string;
+  stepsRuns: {
+    id: string;
+    stepId: string;
+    stepName: string | null;
+    status?: "recording" | "error" | "passed" | "failed" | "running" | "auto_retrying" | "stopped" | "queued" | "paused" | "skipped" | "initialized";
+    warning?: boolean;
+    errorCode?: string | null;
+    error?: string | null;
+    forceFailed?: boolean;
+    ignoredFailed?: boolean;
+    timeout?: boolean | null;
+    stepType?: string | null;
+    loopIteration: number | null;
+    loopItem: string | null;
+  }[];
   suiteRunId: string | null;
   tags: {
     id: string;

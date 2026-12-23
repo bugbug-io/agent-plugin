@@ -598,7 +598,21 @@ type SuiteRun = {
     sequence: number | null;
     started: string | null;
     status: "recording" | "error" | "passed" | "failed" | "running" | "auto_retrying" | "stopped" | "queued" | "paused" | "skipped" | "initialized";
-    stepsRuns: string;
+    stepsRuns: {
+      id: string;
+      stepId: string;
+      stepName: string | null;
+      status?: "recording" | "error" | "passed" | "failed" | "running" | "auto_retrying" | "stopped" | "queued" | "paused" | "skipped" | "initialized";
+      warning?: boolean;
+      errorCode?: string | null;
+      error?: string | null;
+      forceFailed?: boolean;
+      ignoredFailed?: boolean;
+      timeout?: boolean | null;
+      stepType?: string | null;
+      loopIteration: number | null;
+      loopItem: string | null;
+    }[];
     suiteRunId: string | null;
     tags: {
       id: string;
@@ -680,6 +694,8 @@ type SuiteRunSummary = {
       status: string | null;
       errorCode: string | null;
       error: string | null;
+      loopIteration: number | null;
+      loopItem: string | null;
     } | null;
   }[];
 };

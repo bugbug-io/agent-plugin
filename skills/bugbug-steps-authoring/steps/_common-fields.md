@@ -7,14 +7,14 @@ These fields are shared by BugBug create-step payloads. Step-specific docs refer
 | Field | Type | Description |
 | --- | --- | --- |
 | `type` | `string` | Step type discriminator. Use the step type named by the current step reference. |
-| `atIndex` | `number \| null` | Insert position within the group. |
+| `atIndex` | `number \| null` | Zero-based insert position within the group. null adds the step at the end of the group, or for a step with blockId at the end of that block. With blockId it must fall inside that block; without blockId it cannot split a block. |
 | `groupId` | `string \| null` | Owning group UUID for the step. |
 
 ## Optional Fields
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `blockId` | `string \| null` | Id of step representing a block start eg. ifCondition step |
+| `blockId` | `string \| null` | Id of the existing block step (ifCondition or repeat) this step belongs to. Create the block step first and pass the id it returned, in a later call. Null or omitted for steps outside a block. Blocks cannot be nested. |
 | `continueOnFailure` | `boolean` | Whether the run should continue after a fail. |
 | `isActive` | `boolean` | Whether the step is enabled. |
 | `name` | `string \| null` | Human-readable step name. |

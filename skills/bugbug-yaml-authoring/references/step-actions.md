@@ -23,7 +23,7 @@ Shared optional step fields:
 - `notes`: free-form notes.
 - `execution`: `continue_on_failure`, `sleep`, `run_timeout`.
 - `waiting_conditions`: entries with `condition`, `expected`, `is_active`. Valid condition names are in `semantic-validation.md`.
-- `conditional_steps`: nested steps used by `ifCondition`; validated recursively.
+- `conditional_steps`: nested steps used by `ifCondition` and `repeat`; validated recursively.
 
 Shared action-details fields available to many element actions:
 
@@ -51,6 +51,11 @@ selector: "xpath=//form[@id='login'] >> css=button[type='submit']"
 Use one prefixed XPath when no relation is needed, for example
 `xpath=//button[@type='submit']`.
 
+YAML carries only the active selector of each selector group, for every step that
+targets an element (`selector` and `drop_selector`). Alternative selectors a step
+has in BugBug are not exported, and an import creates only the selectors written in
+the file, so do not expect a round trip to keep them.
+
 ## Navigation
 
 ### `goto`
@@ -74,7 +79,7 @@ No action-specific fields.
 
 ### `newTab`
 
-Required: `url`. Optional: `username`, `password`.
+Optional: `url`, `username`, `password`.
 
 ```yaml
 - action: newTab
@@ -234,6 +239,68 @@ Required: assertion fields in `action_details` plus `conditional_steps` on the s
     - action: click
       action_details:
         selector: "xpath=//*[contains(@class, 'notice')]//button"
+```
+
+### `repeat`
+
+Required: `conditional_steps` with the steps to repeat, plus one source in `action_details`. `repeat_source` (`times`, `file`, `elements` or `until`) sets the mode; exports always write it. Without it the mode follows from the keys you set:
+
+- `assertion_property`: as many iterations as needed until the condition is met. The condition uses the same keys as `ifCondition` (`assertion_property`, `assertion_type`, `assertion_expected_value`, ..., plus `selector` for an element condition). It is checked before every iteration, including the first. If it is still not met after `repeat_max_iterations` iterations (1 to 1000, default 20), the step fails. `repeat_iteration_delay` (seconds, 0 to 300, default 1) is how long a check waits for the condition before the block runs again.
+- `file_source`: one iteration per line of a txt file or per data row of a csv file. The import takes the file from the ZIP, otherwise from the target project's files: the file whose ID starts with the 8-character ID in `artifacts/<id>/<name>`, else the only file with that name. A file found in neither place leaves a file repeat without a file and an import warning.
+- otherwise `selector`: one iteration per element matching the selector, counted once when the step runs. No match fails the step.
+- otherwise `value`: a number of iterations, a whole number from 1 to 1000 or a `{{variable}}`. Quote it.
+
+With `repeat_source`, only that mode's key is read. `repeat_source: elements` requires `selector`; `repeat_source: file` without `file_source` imports a file repeat without a file and warns. `project_artifact_id` is never exported and does not select the file mode. Use the repeat variables from `variables.md` inside the block. Blocks cannot be nested: no `ifCondition` or `repeat` inside a `repeat`, and no `repeat` inside an `ifCondition`. At most 1000 iterations.
+
+```yaml
+- action: repeat
+  action_details:
+    repeat_source: times
+    value: "3"
+  conditional_steps:
+    - action: click
+      action_details:
+        selector: "css=button.load-more"
+```
+
+```yaml
+- action: repeat
+  action_details:
+    repeat_source: file
+    file_source: "artifacts/users.csv"
+  conditional_steps:
+    - action: type
+      action_details:
+        selector: "xpath=//input[@name='email']"
+        value: "{{repeat.item.email}}"
+```
+
+```yaml
+- action: repeat
+  action_details:
+    repeat_source: elements
+    selector: "css=.product-card"
+  conditional_steps:
+    - action: assert
+      action_details:
+        assertion_property: pageShowsText
+        assertion_type: equal
+        assertion_expected_value: "{{repeat.item}}"
+```
+
+```yaml
+- action: repeat
+  action_details:
+    repeat_source: until
+    repeat_max_iterations: 10
+    selector: "css=button.load-more"
+    assertion_property: notVisible
+    assertion_type: equal
+    assertion_expected_value: true
+  conditional_steps:
+    - action: click
+      action_details:
+        selector: "css=button.load-more"
 ```
 
 ## Script and Variables

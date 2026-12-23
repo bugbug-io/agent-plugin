@@ -263,18 +263,18 @@ type Output = StepDetails;
 
 Permission: write
 
-Description: Create one step; for several steps use bugbug.steps.createMany. The bugbug-steps-authoring skill (its steps-core reference for click, type, assert and goto, steps/{stepType}.md for other types) documents the fields of each type; waitingConditions can only be set by bugbug.steps.update.
+Description: Create one step; for several steps use bugbug.steps.createMany. A step inside an ifCondition or repeat block takes blockId = the id returned when the block step was created (create the block step first); atIndex null adds it at the end of the block. The bugbug-steps-authoring skill (its steps-core reference for click, type, assert and goto, steps/{stepType}.md for other types) documents the fields of each type; waitingConditions can only be set by bugbug.steps.update.
 
 Definition:
 
 ```ts
-bugbug.steps.create(step: { type: StepType; groupId: string; atIndex: number; isActive: boolean; ...typeSpecificFields }): Promise<StepDetails>
+bugbug.steps.create(step: { type: StepType; groupId: string; atIndex: number | null; isActive: boolean; blockId?: string; ...typeSpecificFields }): Promise<StepDetails>
 ```
 
 Input:
 
 ```ts
-type Input = [step: { type: StepType; groupId: string; atIndex: number; isActive: boolean; ...typeSpecificFields }];
+type Input = [step: { type: StepType; groupId: string; atIndex: number | null; isActive: boolean; blockId?: string; ...typeSpecificFields }];
 ```
 
 Output:
@@ -292,13 +292,13 @@ Description: Create up to 100 steps in the given order in one request. Same fiel
 Definition:
 
 ```ts
-bugbug.steps.createMany(steps: { type: StepType; groupId: string; atIndex: number; isActive: boolean; ...typeSpecificFields }[]): Promise<StepDetails[]>
+bugbug.steps.createMany(steps: { type: StepType; groupId: string; atIndex: number | null; isActive: boolean; blockId?: string; ...typeSpecificFields }[]): Promise<StepDetails[]>
 ```
 
 Input:
 
 ```ts
-type Input = [steps: { type: StepType; groupId: string; atIndex: number; isActive: boolean; ...typeSpecificFields }[]];
+type Input = [steps: { type: StepType; groupId: string; atIndex: number | null; isActive: boolean; blockId?: string; ...typeSpecificFields }[]];
 ```
 
 Output:
@@ -471,7 +471,7 @@ type Group = {
   steps: {
     id: string;
     atIndex?: number | null;
-    type: "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
+    type: "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "repeat" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
     name?: string | null;
     blockId?: string | null;
     groupId?: string | null;
@@ -494,7 +494,7 @@ type Group = {
 type StepDetails = {
   id: string;
   atIndex?: number | null;
-  type: "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
+  type: "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "repeat" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
   name?: string | null;
   blockId?: string | null;
   groupId?: string | null;
@@ -513,7 +513,7 @@ type StepDetails = {
   source: "api" | "agent" | "mcp";
   // plus the fields of the specific step type (see the bugbug-steps-authoring skill)
 };
-type StepType = "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
+type StepType = "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "repeat" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
 type Variable = {
   key: string;
   description: string | null;

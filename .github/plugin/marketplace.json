@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Official BugBug plugin marketplace.",
-    "version": "14.34.0"
+    "version": "14.35.0"
   },
   "plugins": [
     {
       "name": "bugbug",
       "description": "BugBug test automation workflows for AI agents",
-      "version": "14.34.0",
+      "version": "14.35.0",
       "source": "./"
     }
   ]
