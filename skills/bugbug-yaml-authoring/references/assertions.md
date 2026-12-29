@@ -26,6 +26,8 @@ Common optional companions:
 - `selector`: required for element-scoped checks unless the exported step intentionally uses coordinates or browser state.
 - `interaction_position`: `smart`, `custom`, `topLeft`, `topCenter`, `topRight`, `middleLeft`, `middleCenter`, `middleRight`, `bottomLeft`, `bottomCenter`, `bottomRight`.
 
+Test import rejects assertions that cannot work: a missing `selector`, script or variable name, an operator the property does not support, or a non-numeric `count`. The error names the group and step to fix.
+
 ## Assertion Properties
 
 | Property | Scope | Notes |

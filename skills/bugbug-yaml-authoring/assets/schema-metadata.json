@@ -4,6 +4,6 @@
   "sourceUrl": "https://app.bugbug.io/api/v2/schema/yaml/v1/",
   "format": "JSON Schema Draft-07",
   "generatedFrom": "docs/schema/v1/yaml_v1.schema.json",
-  "generatedAt": "2026-12-22",
-  "sha256": "684f78861bddea98e80954f72fa2a882abeb9e485ca26951d890942ad4a8f1d7"
+  "generatedAt": "2026-12-23",
+  "sha256": "bb919b23aea9cf66d0c32268b2b3a367c5484e8041248074ec57408954651912"
 }

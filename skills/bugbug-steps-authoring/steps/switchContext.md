@@ -10,7 +10,7 @@ Common payload fields are documented in [Common step fields](_common-fields.md).
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `tabNo` | `number` | Tab index to activate. |
+| `tabNo` | `integer` | Tab index to activate. |
 | `value` | `"topFrame" \| "iframe"` | Page context: topFrame for the tab document, iframe to enter the frame matched by selectorsPresets. |
 
 ## Optional Fields

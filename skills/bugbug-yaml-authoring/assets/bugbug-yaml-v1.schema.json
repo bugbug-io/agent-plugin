@@ -427,7 +427,9 @@
                 "client_x": {
                   "anyOf": [
                     {
-                      "type": "integer"
+                      "maximum": 2147483647,
+                      "minimum": -2147483647,
+                      "type": "number"
                     },
                     {
                       "type": "null"
@@ -439,7 +441,9 @@
                 "client_y": {
                   "anyOf": [
                     {
-                      "type": "integer"
+                      "maximum": 2147483647,
+                      "minimum": -2147483647,
+                      "type": "number"
                     },
                     {
                       "type": "null"
@@ -1091,8 +1095,9 @@
                 "client_x": {
                   "anyOf": [
                     {
+                      "maximum": 2147483647,
                       "minimum": 0,
-                      "type": "integer"
+                      "type": "number"
                     },
                     {
                       "type": "null"
@@ -1104,8 +1109,9 @@
                 "client_y": {
                   "anyOf": [
                     {
+                      "maximum": 2147483647,
                       "minimum": 0,
-                      "type": "integer"
+                      "type": "number"
                     },
                     {
                       "type": "null"
@@ -1289,7 +1295,9 @@
                 "scroll_x": {
                   "anyOf": [
                     {
-                      "type": "integer"
+                      "maximum": 2147483647,
+                      "minimum": -2147483647,
+                      "type": "number"
                     },
                     {
                       "type": "null"
@@ -1301,7 +1309,9 @@
                 "scroll_y": {
                   "anyOf": [
                     {
-                      "type": "integer"
+                      "maximum": 2147483647,
+                      "minimum": -2147483647,
+                      "type": "number"
                     },
                     {
                       "type": "null"
@@ -2283,7 +2293,9 @@
         "dnd_drag_x": {
           "anyOf": [
             {
-              "type": "integer"
+              "maximum": 2147483647,
+              "minimum": -2147483647,
+              "type": "number"
             },
             {
               "type": "null"
@@ -2295,7 +2307,9 @@
         "dnd_drag_y": {
           "anyOf": [
             {
-              "type": "integer"
+              "maximum": 2147483647,
+              "minimum": -2147483647,
+              "type": "number"
             },
             {
               "type": "null"
@@ -2322,7 +2336,9 @@
         "dnd_drop_x": {
           "anyOf": [
             {
-              "type": "integer"
+              "maximum": 2147483647,
+              "minimum": -2147483647,
+              "type": "number"
             },
             {
               "type": "null"
@@ -2334,7 +2350,9 @@
         "dnd_drop_y": {
           "anyOf": [
             {
-              "type": "integer"
+              "maximum": 2147483647,
+              "minimum": -2147483647,
+              "type": "number"
             },
             {
               "type": "null"
@@ -3623,7 +3641,7 @@
         },
         "groups": {
           "items": {
-            "anyOf": [
+            "oneOf": [
               {
                 "$ref": "#/definitions/ComponentRefSchema"
               },
@@ -3783,6 +3801,17 @@
       "additionalProperties": false,
       "properties": {
         "condition": {
+          "enum": [
+            "documentComplete",
+            "elementIsVisible",
+            "elementIsNotCovered",
+            "elementIsNotAnimating",
+            "elementIsNotDisabled",
+            "elementHasFocus",
+            "networkIdle",
+            "pageNavigationAfterExecution",
+            "elementHasAttribute"
+          ],
           "title": "Condition",
           "type": "string"
         },
