@@ -36,7 +36,9 @@ Work top to bottom. The goal is a single verdict: **accept-new-baseline** or **r
 
 ### 2. Look at all three images
 
-- From the step run details, open **expected**, **observed**, and **diff** together. The diff
+- Open **expected**, **observed**, and **diff** together (tool: `bugbug_get_run_artifact` with
+  `type: "screenshot"`, the `stepRunId` and `screenshots: ["visualRegressionExpected", "visualRegressionObserved",
+  "visualRegressionDiff"]`, or the URLs from the step run details). The diff
   highlights *where* the pixels changed; expected vs. observed tells you *what* changed. Do not
   judge from the numbers alone.
 - For surrounding context, follow the `screenshots` resource link returned by

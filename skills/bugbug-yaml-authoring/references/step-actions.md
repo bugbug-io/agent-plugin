@@ -189,6 +189,18 @@ go together; `geolocation_accuracy` (meters) is optional. For `deny`, coordinate
     geolocation_accuracy: 25
 ```
 
+### `endTest`
+
+Required: `end_test_status` (`passed`, `failed` or `skipped`). Ends the whole test with this status and skips the
+remaining steps. `value` is an optional reason and supports `{{variables}}`.
+
+```yaml
+- action: endTest
+  action_details:
+    end_test_status: skipped
+    value: "Order {{orderId}} is not available"
+```
+
 ### `pasteFromClipboard`
 
 No action-specific fields. Usually use `selector`.

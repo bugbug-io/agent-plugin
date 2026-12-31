@@ -82,7 +82,10 @@ Complete each phase before starting the next.
    the failure class needs: `waitingConditions`, `computedValues` (resolved
    variables, URL, selector), `execution`, `assertion` or `stepDefinition`. Use
    `bugbug_get_test_run` `fields: ["stepRuns"]` to see every step run's error and
-   waiting-condition results at once.
+   waiting-condition results at once. Look at the page with
+   `bugbug_get_run_artifact` (`type: "screenshot"` and the `stepRunId`), which returns
+   images; in `screenshots`, ask for `coveringElementScreenshot` or the
+   `visualRegression*` kinds when the step has them.
 5. Establish reproducibility. Check earlier runs of the same test: does this step
    fail every time, or intermittently? When several earlier runs need checking,
    one `bugbug_run_code_in_sandbox` script can list them with `bugbug.tests.listRuns` and

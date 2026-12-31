@@ -73,6 +73,14 @@ authored selectors with real runs.
 - **Selectors inside one group are alternatives.** An active, valid selector is
   preferred; otherwise the remaining candidates are probed and one may be
   promoted to active after a successful run. Order them best-first.
+- **One element per group.** A selector that names a container and then the
+  target is two groups, not one:
+  `//form[@id='customer-form']//button[@name='continue']` becomes
+  `//form[@id='customer-form']`, then a `descendant` group with
+  `//button[@name='continue']`. Split at every `//` that moves to another
+  element, and use `ancestor` or `sibling` groups instead of those XPath axes.
+  A predicate that describes one element (`//button[.//span[.='Save']]`) and a
+  direct-child step (`//ul/li`) stay in one selector.
 - Do not add `xpath=` or `css=` prefixes to API selectors. Prefixes belong only
   in YAML local-file shorthand.
 - A short note whenever a brittle selector is unavoidable.
@@ -159,7 +167,7 @@ needs verification against the actual page state.
 | --- | --- | --- | --- |
 | Stable test attribute exists | `//button[normalize-space(.)='Save']` | `//button[@data-testid='save-settings']` | Product-owned test attributes are less likely to change than copy. |
 | Generated id | `//*[@id='react-aria-:r5:']` | `//button[@aria-label='Open menu']` | Generated IDs change between renders or sessions. |
-| Indexed target | `(//button)[2]` | `//form[@data-testid='billing-form']//button[@data-testid='billing-save']` | A stable parent documents the intended context and avoids position coupling. |
+| Indexed target | `(//button)[2]` | `//form[@data-testid='billing-form']` + child group `//button[@data-testid='billing-save']` | A stable parent documents the intended context and avoids position coupling. |
 | Dynamic text | `//span[normalize-space(text())='$42.19']` | `//section[@data-testid='cart-summary']//span[@data-testid='cart-total']` | Prices, counters, timestamps, and personalized values are volatile. |
 | Assertion text | `//*[contains(., 'Payment successful')]` | `//div[@data-testid='payment-status']` | The selector locates the region; the assertion checks the expected text separately. |
 | Deep structure | `/html/body/div[2]/main/div[3]/button` | `//button[@data-testid='submit-order']` | Absolute structure is brittle compared with semantic attributes. |

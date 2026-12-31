@@ -1916,6 +1916,64 @@
             {
               "additionalProperties": false,
               "properties": {
+                "end_test_status": {
+                  "$ref": "#/definitions/EndTestStatus"
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Value"
+                }
+              },
+              "required": [
+                "end_test_status"
+              ],
+              "title": "EndTestConfigSchema",
+              "type": "object"
+            },
+            {
+              "properties": {
+                "selector": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Selector"
+                },
+                "drop_selector": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Drop Selector"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
                 "visual_regression_max_diff": {
                   "anyOf": [
                     {
@@ -2371,6 +2429,15 @@
         "element"
       ],
       "title": "DragOn",
+      "type": "string"
+    },
+    "EndTestStatus": {
+      "enum": [
+        "passed",
+        "failed",
+        "skipped"
+      ],
+      "title": "EndTestStatus",
       "type": "string"
     },
     "ExecutionConfigSchema": {
@@ -3246,7 +3313,8 @@
         "pageVisualRegression",
         "accessibilityCheck",
         "mediaSource",
-        "geolocation"
+        "geolocation",
+        "endTest"
       ],
       "title": "StepType",
       "type": "string"

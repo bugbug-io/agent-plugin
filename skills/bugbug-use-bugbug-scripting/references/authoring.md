@@ -471,7 +471,7 @@ type Group = {
   steps: {
     id: string;
     atIndex?: number | null;
-    type: "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "repeat" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
+    type: "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "endTest" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "repeat" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
     name?: string | null;
     blockId?: string | null;
     groupId?: string | null;
@@ -494,7 +494,7 @@ type Group = {
 type StepDetails = {
   id: string;
   atIndex?: number | null;
-  type: "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "repeat" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
+  type: "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "endTest" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "repeat" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
   name?: string | null;
   blockId?: string | null;
   groupId?: string | null;
@@ -513,7 +513,7 @@ type StepDetails = {
   source: "api" | "agent" | "mcp";
   // plus the fields of the specific step type (see the bugbug-steps-authoring skill)
 };
-type StepType = "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "repeat" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
+type StepType = "accessibilityCheck" | "answerPrompt" | "assert" | "pasteFromClipboard" | "change" | "clear" | "click" | "dblClick" | "rightClick" | "closeTab" | "dragAndDrop" | "elementVisualRegression" | "endTest" | "execute" | "geolocation" | "goto" | "openInbox" | "openFileInViewer" | "goBack" | "goForward" | "hover" | "ifCondition" | "mediaSource" | "mouseDown" | "mouseMove" | "mouseUp" | "newTab" | "pageVisualRegression" | "reloadPage" | "repeat" | "scroll" | "select" | "setLocalVariable" | "switchContext" | "type" | "uploadFile";
 type Variable = {
   key: string;
   description: string | null;

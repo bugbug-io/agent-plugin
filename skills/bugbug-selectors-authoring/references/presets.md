@@ -298,8 +298,12 @@ selector: "css=button[data-testid='save']"
 - **Using groups for fallbacks.** Two ways to find *the same* element belong in
   one group's `selectors[]`, not in two groups. Two groups mean "find A, then
   find B relative to A."
-- **Absolute paths in later groups.** `//div[…]` in a second group searches the
-  whole document. Use `.//div[…]`.
+- **Joining elements in one selector.**
+  `//form[@id='customer-form']//button[@name='continue']` is two groups:
+  `//form[@id='customer-form']`, then `//button[@name='continue']`.
+- **Indexes in later groups.** A later group keeps only matches related to the
+  previous result, so `//button[…]` is fine there, but `(//button)[2]` counts
+  across the whole document. Write `(.//button)[2]`.
 - **Prefixes in API payloads.** `xpath=` and `css=` belong only in YAML; in JSON
   the `type` field carries the strategy.
 - **Missing whitespace around operators.** `a>>b` is not parsed as a chain.

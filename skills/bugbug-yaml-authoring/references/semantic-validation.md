@@ -20,6 +20,7 @@ Schema validation checks structure. Semantic validation checks whether the selec
 | `uploadFile` | `file_source` or `project_artifact_id` | `selector` |
 | `mediaSource` | `media_source_kind` | `file_source` or `project_artifact_id` |
 | `geolocation` | `geolocation_mode` | `geolocation_latitude` + `geolocation_longitude` (both or neither), `geolocation_accuracy` |
+| `endTest` | `end_test_status` (`passed`, `failed` or `skipped`) | `value` (reason, supports `{{variables}}`) |
 | `ifCondition` | `assertion_property`, `assertion_type`, `conditional_steps` | assertion companion fields from `assertions.md` |
 | `repeat` | `conditional_steps` plus one source: `value`, `file_source`, `selector`, or a condition (`assertion_property` + `assertion_type`) | `repeat_source` (`times`, `file`, `elements`, `until`); `value` is a whole number 1–1000 or `{{variable}}`; `elements` requires `selector`; `until` requires the condition, `repeat_max_iterations` is 1–1000 (default 20), `repeat_iteration_delay` is 0–300 seconds (default 1) |
 | `dragAndDrop` | | `dnd_drag_on`, drag coords/selector, `dnd_drop_on`, drop coords/selector |
